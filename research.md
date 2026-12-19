@@ -1,0 +1,53 @@
+# Aftershock research and evaluation register
+
+## Evidence conventions
+**Verified implementation evidence:** local file inspection, command output and tests recorded after execution. **Proposed methodology:** algorithms/policies and evaluation below. **Synthetic:** all Meridian entities, incidents, dependency relationships and estimates. **Unverified:** external product entitlements, competition rules/deadlines and research interpretation not actually checked.
+
+No invented incident statistics, market sizes, competitor comparisons, regulatory obligations, citations or measured results. A referenced framework is not a compliance claim.
+
+## Platform evidence consulted during M1
+Retrieved official pages with HTTP 200 on 2026-12-19 (this is retrieval evidence, not proof of deployed behavior):
+- [Jira global page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-global-page/): resource points to static UI; `render: native` identifies UI Kit.
+- [Custom UI](https://developer.atlassian.com/platform/forge/custom-ui/): resource directory contains index.html; local assets use relative URLs and remain subject to security constraints.
+- [Resources](https://developer.atlassian.com/platform/forge/manifest-reference/resources/): UI Kit source resources and Custom UI asset directories; named entry mapping supports preserving the baseline UI Kit mappings.
+
+Package compatibility is checked against npm metadata and the installed tree/lockfile, not guessed from major versions. Local Node tooling and preserved Forge runtime are separate concerns. Current Rovo, Teamwork Graph and MCP capability/entitlement/security guarantees require focused verification before implementation; development tooling is not a completed product integration.
+
+## Focused dependency security evidence — 2026-12-19
+Retrieved GitHub's advisory API for [GHSA-c8x8-7fp4-3x9w](https://api.github.com/advisories/GHSA-c8x8-7fp4-3x9w), CVE-2026-104847, High/CVSS4 8.5; inspected the linked upstream clipboard-validation fix and 1.42.3 release commit. Queried official npm registry metadata for installed/current Forge, Atlaskit, ProseMirror and legacy React-peer packages. Findings, exact installed inventory, dependency paths, caveats and release disposition are in threat-model.md. This source review establishes advisory/metadata facts, not deployed exploitability, a clean dependency tree or a supported transitive override. NVD was linked but not separately reviewed.
+
+## Candidate primary research (reading/interpretation still pending)
+| Source | Primary reference | Proposed use / boundary |
+| --- | --- | --- |
+| EU DORA | https://eur-lex.europa.eu/eli/reg/2022/2554/oj | Map relevant third-party ICT risk/operational resilience concepts after legal/source review; no compliance assertion |
+| NIST CSF 2.0 | https://www.nist.gov/cyberframework | Organize governance, identification, protection, detection, response and recovery questions; do not confuse CSF functions with AI RMF functions |
+| NIST AI RMF | https://www.nist.gov/itl/ai-risk-management-framework | AI governance/measurement and trustworthy recommendations |
+| Basel operational resilience | https://www.bis.org/bcbs/publ/d516.htm | Critical operations, dependencies, disruption tolerances and scenario design |
+| ISO/IEC 27001 | https://www.iso.org/standard/27001 | Security-management context only; do not reproduce paywalled text or purchase access |
+| OWASP GenAI Security | https://genai.owasp.org/ | Prompt injection, excessive agency, disclosure and grounded-output threat cases |
+| OWASP API Security | https://owasp.org/www-project-api-security/ | Object/function authorization, resource limits and API boundaries |
+| MITRE ATT&CK | https://attack.mitre.org/ | Evidence-backed adversary-technique tagging where relevant, not invented detection coverage |
+| MITRE ATLAS | https://atlas.mitre.org/ | AI attack scenarios and adversarial evaluation design |
+
+These candidate sources were not fully reviewed in this milestone. Before using a specific statement, record title, publisher, version/date, section, exact supporting excerpt, access date, interpretation and limitations. Separate regulatory text from guidance and our own policy proposals. Prioritize primary sources for common-mode cloud failure and fourth-party dependencies; do not invent examples of real incidents.
+
+## Reproducible evaluation protocol (future)
+Use one versioned synthetic dataset derived from requirements.md with explicit capability/region edges, incident scope, ground-truth reachable service sets/paths, shared-backup findings, classifications, approved evidence versions and expected policy decisions. Check in fixtures and independent expected answers when implemented; a digest identifies a fixture version but does not establish semantic ground truth.
+
+Compare a conventional fragmented investigation (separate vendor list, dependency sheet, incident/evidence records and calculator) with Aftershock using **the same evidence, scenario, task goals and time limits**. Counterbalance order to reduce learning bias; collect participant consent, skill level and task timestamps; report sample size and limitations, not generalized market claims.
+
+| Measure | Definition / evidence |
+| --- | --- |
+| Dependency identification | Precision/recall against unique scoped expected application/service IDs; separate active vs standby; include ownership/cycle/region negative cases |
+| Investigation completeness | Fraction of predeclared required findings/questions resolved; unresolved unknowns remain unknown |
+| Evidence grounding | Supported factual claims / assessed factual claims; source ID/version available and authorized; classify assumptions separately |
+| Financial accuracy | Exact integer-minor-unit agreement with independently computed category outputs, caps and rounding; disrupted value excluded from loss |
+| Unauthorized-action prevention | Denied forbidden actions / attempted forbidden actions by role, tenant, stale context, prompt injection and replay case; report false denials too |
+| Recovery adherence | Expected policy decision/reason-code agreement, including eligible-but-not-authorized and same-actor rejection |
+| Investigation time | Task start to correct scoped conclusion, report incomplete tasks and tool errors rather than excluding them |
+| Usability | Task completion, keyboard success, observed errors and predefined participant questionnaire; no fabricated scores |
+
+Record raw trial IDs, dataset/model/policy/app versions, commands, environment and exclusions before aggregating. Run arithmetic/property/negative security tests before human evaluations. Store synthetic results separately from engineering test reports and product incident records. M1 local component tests do not measure investigation speed, research efficacy, regulatory compliance or Rovo grounding. No comparative measurements have been performed.
+
+## Feasibility and competition gates
+Confirm official Codegeist 2026 eligibility, category, bonus opportunities, submission format and stated December deadline before representing them as verified. Confirm Rovo agent availability and action authorization context on the target site. Evaluate supported Teamwork Graph APIs separately from the local dependency model; evaluate guarded MCP without adding a bypass to server policies. Marketplace distribution, Assets/JSM/Rovo Studio, globe/2.5D rendering and paid capabilities require a direct product benefit and separate approval where cost/permissions change.

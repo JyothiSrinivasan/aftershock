@@ -2,3 +2,9 @@ node_modules/
 .idea/
 
 /.forge/
+static/global-page/dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example

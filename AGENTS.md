@@ -1,3 +1,16 @@
+# Aftershock project rules (owner-authorized Milestone 1 exception)
+
+These project-specific rules take precedence over conflicting starter guidance below.
+- Work in this existing app; preserve its app ID, module keys, resolver keys, handler architecture, runtime, Git history and permissions. Do not register another app.
+- React 18 and React DOM with standard HTML/CSS are authorized ONLY for the Jira global page Custom UI under `static/global-page/`. Retain its old UI Kit source/resource for rollback. The global-page exception overrides the starter's UI Kit-only and no-Custom-UI instructions, not other modules.
+- The Jira issue panel MUST remain native UI Kit using `@forge/react` components. React hooks and StrictMode imports already used by the starter remain permitted; never render DOM elements in UI Kit. Never use deprecated `@forge/ui`.
+- Use one root npm package and lockfile, compatible pinned tooling, idiomatic JavaScript and explanatory comments at Forge/security boundaries. Install dependencies after dependency changes.
+- Apply secure coding, least privilege, server-side authorization and trusted Forge identity for every future data/action endpoint. Never trust client-supplied tenant, role or authorization claims.
+- Validate input/output schemas, bound payloads/computation, redact errors, and never log raw requests, credentials, evidence or prompts. No secrets in browser bundles.
+- Require reproducible tests and evidence-based completion reports; distinguish local checks from deployed verification. AI reasons; deterministic policies enforce; humans authorize.
+- Obtain explicit approval before deploying, installing/upgrading, changing permissions/egress, or performing Git write operations. Never access credentials for this milestone.
+- Milestone 1 is specifications, architecture and a branded connectivity shell only. Do not implement future investigations prematurely, invent integration results, use real customer/financial data, or expand unrelated scope.
+
 # Scenario
 
 You are a solution engineer building apps for the Atlassian Forge Cloud platform.
@@ -72,7 +85,7 @@ Use the `--verbose` command to troubleshoot a failing command.
 
 # Deployments
 
-To deploy the app, use the command `deploy --non-interactive --e <environment-name>`
+To deploy the app, use the command `deploy --non-interactive --environment <environment-name>`
 Use the development environment unless the user has specified otherwise.
 NEVER deploy with the --no-verify flag unless the user has requested that you do so.
 

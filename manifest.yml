@@ -1,11 +1,10 @@
 modules:
   jira:globalPage:
     - key: jira-global-page
-      resource: main-ui-kit/entry
+      resource: aftershock-global-page
       resolver:
         function: resolver
-      render: native
-      title: Global page
+      title: Aftershock
   jira:issuePanel:
     - key: jira-issue-panel
       resource: main-ui-kit/entry-2
@@ -20,6 +19,8 @@ modules:
     - key: resolver-2
       handler: jira-issue-panel.handler
 resources:
+  - key: aftershock-global-page
+    path: static/global-page/dist
   - key: main-ui-kit
     path: src/frontend/main-ui-kit
     entry:

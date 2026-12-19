@@ -2,8 +2,8 @@ import Resolver from '@forge/resolver';
 
 const resolver = new Resolver();
 
-resolver.define('getText', (req) => {
-  console.log(req);
+// Preserve the starter response without logging user or issue context.
+resolver.define('getText', () => {
   return 'Hello, world!';
 });
 

@@ -1,5 +1,3 @@
-import { invoke } from '@forge/bridge';
-
 export const CONNECTION_TIMEOUT_MS = 10000;
 export const CONNECTION_ERROR = 'Forge connection could not be verified. Retry from the Jira app page.';
 
@@ -14,7 +12,7 @@ export function validateConnectionResponse(value) {
 
 // Forge invoke cannot be aborted here. A timeout bounds UI waiting; cleanup
 // ignores late completion and clears timers without pretending to cancel Forge.
-export function checkConnection({ signal, invokeResolver = invoke } = {}) {
+export function checkConnection({ signal, invokeResolver } = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let timer;
@@ -34,9 +32,13 @@ export function checkConnection({ signal, invokeResolver = invoke } = {}) {
     signal?.addEventListener('abort', abort, { once: true });
     timer = setTimeout(() => finish(true), CONNECTION_TIMEOUT_MS);
     Promise.resolve()
-      .then(() => {
+      .then(async () => {
         if (settled) return undefined;
-        return invokeResolver('getText', { example: 'my-invoke-variable' });
+        // Bridge initialization itself throws outside Forge. Keep it inside
+        // the same timeout and error boundary as the resolver call.
+        const invoke = invokeResolver ?? (await import('@forge/bridge')).invoke;
+        if (settled) return undefined;
+        return invoke('getText', { example: 'my-invoke-variable' });
       })
       .then((value) => {
         if (!settled) finish(false, validateConnectionResponse(value));

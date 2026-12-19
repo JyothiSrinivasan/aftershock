@@ -23,7 +23,10 @@ Not a SIEM, EDR, fraud detector, payment processor, post-quantum product, Quantu
 | M1-01 | Lightweight branded shell, loading/success/error/retry, response validation, render fallback, async cleanup | Automated tests and production build; real Jira iframe remains deployment-gated |
 | M1-02 | Preserve identity, runtime, handlers, keys, issue panel and permissions | Automated invariant checks and manifest/diff review |
 
-## Synthetic demonstration ecosystem (specification, not loaded data)
+## Milestone 2 bounded implementation status
+Owner authorized local M2 on 19 December 2026. Implemented the synthetic registry below, deterministic active-edge BFS/shortest paths/cycle protection, primary/backup infrastructure comparison, entity inspection, path highlighting and a browser-local NovaCloud scenario/reset. No new backend data/action resolver is exposed; protected investigation operations stay unavailable until trusted context and authorization policy are established. M1 getText/issue panel remain unchanged. No tenant data, storage, permissions, egress, financial estimates, Rovo/MCP/Teamwork Graph or recovery actions are added. Detailed scope resolution is in design.md.
+
+## Synthetic demonstration ecosystem (implemented local fixture in M2)
 All organizations, providers, incidents, estimates and records described here are fictional/synthetic. Meridian Global Financial Group operates in New York (NY), London (LDN), Frankfurt (FRA), Singapore (SG), Sydney (SYD).
 
 Divisions: **Meridian Bank** (retail/corporate banking), **Meridian Pay** (payments/settlements), **Meridian Insurance** (insurance/claims), **Meridian Capital** (investments/wealth), **Meridian Digital** (digital banking/cloud/fintech).
@@ -49,13 +52,14 @@ All owner roles below are synthetic. Classification describes intended informati
 
 Provider capability claims are deliberately synthetic: fallback offerings (DataSphere compute/settlement, SecureLink KYC, VeriCore authentication, FinAssist claims, NovaCloud inference) must carry capability evidence and health/freshness checks. A configured backup is not a verified alternative.
 
-### Ground-truth dependency fixture to implement later
+### Ground-truth dependency fixture implemented in M2 (scoped simplification)
 Use capability endpoints scoped by service/region to avoid assuming every provider offering shares identical infrastructure. Record active vs standby edges; standby dependencies are evaluated for failover, not counted as current production impact.
 - SwiftBridge settlement → NovaCloud `NC-LDN-1`; DataSphere settlement → NovaCloud `NC-LDN-1`. Thus APP-04 primary AND standby share this cloud endpoint. Its failover must be flagged as common-mode exposure, not independent recovery.
 - SecureLink authentication → NovaCloud `NC-SG-1`; VeriCore authentication → DataSphere `DS-SYD-1`. VeriCore KYC → NovaCloud `NC-FRA-1`; SecureLink KYC → NovaCloud `NC-FRA-1`.
 - ClaimSync claims → DataSphere `DS-SYD-1`; FinAssist claims → NovaCloud `NC-SYD-1`. FinAssist inference → NovaCloud `NC-LDN-1`; DataSphere storage → NovaCloud region-scoped endpoints. DataSphere compute primary fallback → independently hosted `DS-SYD-1` where specified.
 - Ground truth for an incident at `NC-LDN-1`: APP-04 and APP-09 have direct capability-mediated paths; APP-05 has an indirect path through APP-04. APP-04 standby remains exposed. Other regions are unknown until scoped evidence is supplied; provider ownership alone adds no impact.
-- Add isolated cycle test fixture X → Y → Z → X; return bounded results and cycle witness. Add owner → application edge as a negative propagation test. Include disconnected and region-isolated nodes.
+- M2 tests include isolated X → Y → Z → X, a converging diamond, ownership/standby negative cases, missing references and bounded incomplete results. M2 returns a reachable cycle flag, not an enumerated cycle witness; one canonical shortest path per reachable entity, not every possible path.
+- M2 fixture uses six region-specific infrastructure endpoints; DataSphere storage is hosted at NC-FRA-1, NovaCloud storage at NC-SG-1, compute at NC-NY-1/DS-SYD-1. Claims/inference/auth/KYC endpoint assignments follow the explicit relationships above. RegionIds describe operations/deployment metadata, not automatic geographic filtering. The sole incident target is NC-LDN-1; no provider-wide compromise inference. Cross-region application dependencies can still produce exposure. Temporal/region-filtered queries and exhaustive path enumeration remain future work.
 
 ## Status semantics
 Store incident report confidence separately from entity operational condition. A **reported incident** is not **confirmed compromise**. Traversal yields **potential exposure** through an **operational dependency**, not proof of infection. **Unknown** must remain explicit when evidence is missing. **Verified recovery** requires scoped, fresh checks and independent authorization records; do not silently infer it from provider availability.
@@ -71,3 +75,19 @@ Store incident report confidence separately from entity operational condition. A
 Primary target: Codegeist 2026 Specialized Industries; Rovo integration is the primary bonus target. Teamwork Graph, MCP, Marketplace, JSM/Assets/Rovo Studio are feasibility-gated opportunities, not implemented integrations or reasons for unrelated complexity. A custom graph is not Teamwork Graph.
 
 Owner-supplied target: submit December 22, 2026 before 22:00 IST, ahead of the stated December 23 01:30 IST deadline. Official eligibility, category, bonus rules and deadlines are unverified. Confirm official competition terms, privacy/distribution requirements and required demo/submission artifacts before promising eligibility. Prepare installable app, reproducible tests, architecture/security notes, truthful integration evidence and a synthetic scenario demo; exact submission deliverables depend on verified rules.
+
+## M2 customer experience acceptance
+
+One investigation answers what happened, what could be affected, whether standby shares infrastructure and what to verify next. Show the report scope, incident-wide potential application and service totals, direct provider versus indirect application routes and shared-site warnings before technical details. Changing the selected entity must preserve incident totals. Unknown coverage cannot establish safety. A standby route does not establish recovery. Offer keyboard-accessible contextual routes, grouped exploration, technical evidence on request and discreet system status. Standalone Vite preview uses only public synthetic data.
+
+## Owner-approved Jira-first direction
+
+Start with a genuine Jira incident and maintain one accessible investigation through evidence, decisions and verified outcomes. Preserve Financial Cartography in Jira light and dark themes. Prioritize clear findings and meaningful interaction for customers and judges. The synthetic preview remains a development aid. Host integration and theme adaptation are pending.
+
+## M3 local scope superseding the M2 backend restriction for one read
+
+A licensed Jira user with issue visibility can explicitly analyze a mapped Incident and follow it into the existing global investigation. Provide application and service counts, service names, shared-site standby warnings, guidance and expandable evidence. Reject unsupported types and absent or ambiguous mappings. Separate Jira identity from synthetic paths and unknown real impact. Preserve the native theme, accessible rows, planned interactive views and public standalone simulation. No financial calculations, Confluence reads, AI or remediation writes.
+
+## M4 local acceptance criteria
+
+The owner permits a read-only synthetic extension to the Finance lens. Use the existing mapped Jira incident or explicit sandbox simulation. Show assumed downtime, revenue per hour lost, lost revenue, recovery, capped SLA cost, total USD cost and separate scheduled value. Model four hypothetical responses on independently traversed operational graphs. Preserve prior potential exposure and the selected investigation across lenses. A blocked standby attempt must not imply successful recovery. Missing coverage or pricing must withhold the estimate. No new permissions, inputs from Jira financial fields, writes or AI.

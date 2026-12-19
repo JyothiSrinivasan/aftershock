@@ -30,7 +30,28 @@ M1 App owns `{ lens, incidentId: null }`; changing lens preserves the context. T
 
 Do not import backend/storage/API packages into the frontend. Future Forge storage is installation-scoped via supported backend SDK, with explicit tenant/installation and entity authorization checks. Product content remains subject to Jira/Confluence user permissions. Select KVS/SQL/entity properties after query/concurrency/retention evaluation and explicit scope approval; none is configured now.
 
-## Dependency data model and algorithms (planned)
+## Milestone 2 decisions and local implementation
+
+### ADR-004: public synthetic vertical slice; sensitive backend unavailable
+Scope review: M1 no-investigation instruction is superseded only by authorized M2 dependency intelligence. Keep JS/React, root package, runtime, manifest, native issue panel and rollback resources unchanged. No dependency additions. Product vision does not require persisting this demonstration or reading tenant data: freeze and bundle a clearly public synthetic fixture in `static/global-page/src/domain/ecosystem.js`; pure calculations run in the iframe. No frontend context/identity claims are treated as authorization.
+
+Official pages retrieved HTTP 200 on 2026-12-19: https://developer.atlassian.com/platform/forge/app-context-security/ and https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/ . They distinguish resolver context from untrusted browser getContext/payload; the resolver reference also warns not all contextual values are guaranteed secure, while the security page is broader. This review does not establish a role-assignment policy or verified tenant/installation binding suitable for sensitive data. Consequently **no new backend data/action endpoint is registered**. `src/security/investigation-boundary.js` is a deny-all future service seam, not an authentication implementation. Existing constant getText remains unchanged. Forged identity/cross-tenant denial tests prove nonavailability only, not implemented RBAC or tenant isolation. Actual server identity/installation validation and entity/role policy are a blocker before protected endpoints, not before this public local fixture.
+
+### ADR-005: typed operational graph and explicit scope
+`validation.js` checks synthetic labels, bounded nodes/edges, IDs, regions, modes, unique node/edge/relationship keys, references, application provider capability modes, ownership and criticality metadata. `graph.js` indexes only active dependsOn edges, performs deterministic forward/reverse BFS with visited sets, reconstructs one shortest consumer→dependency path per node and uses iterative three-color DFS to distinguish reachable cycles from diamonds. Limits: 2,000 nodes, 10,000 edges, depth 32, 100 returned nodes/paths. Invalid inputs reject; exceeded traversal budgets return incomplete flags. No all-path explosion or silent reference dropping.
+
+Primary/standby comparison starts independently at configured capability roots, traverses their active downstream graphs, intersects infrastructure IDs and returns both reconstructed paths. It does not activate standby edges in production exposure. `independent-in-model` is not verified independence, health or authorization. Missing/truncated closures produce unknown (or a disclosed incomplete shared finding). Provider/organizational ownership never propagates impact.
+
+Direct graph exposure means **one hop**; application-primary-provider exposure means application→primary capability→infrastructure. The UI shows both definitions instead of relabeling multi-hop graph paths. NC-LDN-1 simulation is a reported synthetic incident, not confirmed compromise. Reachable consumers are potential exposure; unassessed entities are unknown, not verified safe. Engine status handling also preserves confirmed-compromise and verified-recovery at the incident target only; recovery never propagates. The UI exposes only the reported simulation/reset, not invented verification controls.
+
+M2 is a scoped operational model, not regional/time-filtered inference or a full world twin: region metadata is explicit and the incident references one concrete infrastructure endpoint. Future region/time filtering and full concentration analysis stay planned. Stable IDs preserve APP-01…APP-12 from requirements. All capability offerings, owners and endpoints are fictional; no live data or estimates.
+
+### ADR-006: one connected interactive workspace
+`workspace.js` derives selection/scenario/path/comparison projections from one local reducer; lens changes preserve the mounted investigation context. Reset clears incident, selection, comparison and highlights without changing the lens or frozen fixture. SVG in `DependencyMap.jsx` displays selected relationships and highlighted paths, with bounded 15-node presentation and disclosed truncation. Native select and relationship/path buttons expose the same actions without requiring SVG interaction; SVG nodes support Enter/Space. `Investigation.jsx` shows metadata, exact exposure counts, path explanations and explicit primary/standby common-mode comparison. No graph/animation/3D dependency introduced. Full zoom/pan/semantic zoom remain planned, not hidden behind decorative controls.
+
+M1 overflow remediation uses min-width:0 grid/flex children, wrapping technical text, responsive native select/SVG and single-column mobile metadata. This is a local code mitigation, not a verified browser fix. Recheck owner-reported 400×785 overflow, 320px, wide layout and zoom after a later authorized deployment.
+
+## Dependency data model and algorithms (full-product plan; M2 subset above)
 Nodes: `{ id, type, name, divisionId?, regionIds, classification, capability?, providerId?, evidenceIds, version }`; types organization/division/businessService/application/provider/capability/infrastructure/region. Edges: `{ id, from, to, type, mode, regionScope, criticality, validFrom, validTo?, evidenceIds, version }`. `dependsOn` points consumer → dependency. `mode` active/standby; `ownedBy`, `locatedIn`, `supportsService` are contextual, not compromise propagation. Application → capability → infrastructure edges must describe actual operational reliance. Provider identity aggregates capabilities but ownership is not reliance.
 
 1. Validate unique IDs, endpoints, allowed types, version and bounded sizes. Build forward and reverse operational adjacency indexes.
@@ -71,3 +92,48 @@ Use Jira requirements/tasks separately from synthetic incident/vendor/applicatio
 Tokens in styles.css use Obsidian/Graphite, Champagne/Ivory, Black Cherry/Mulberry/Rose Copper/Dusty Rose and Aubergine/Deep Plum/Silver/Amethyst. Status colors remain independent: Coral reported/confirmed (explicit label), Amber potential exposure, Muted Jade verified, Silver Grey unknown, Amethyst AI-needs-validation. Use accessible brighter text variants where needed, never rely on color alone.
 
 M1 uses technical grid texture without fake graph nodes, restrained gradients, system typography, monospace identifiers, visible focus, semantic landmarks/fieldset/buttons, a skip link, responsive layout and reduced-motion override. Future graph rendering begins with data-bound SVG plus keyboard-accessible node/path lists. Benchmark node/edge budgets before Canvas or graph libraries; Canvas needs a parallel accessible model. 2.5D/globe rendering requires evidence of geographic meaning, performance and Forge CSP compatibility; no premature library installation or decorative live attacks.
+
+## M2 presentation refinement
+
+The global page keeps one reducer across lenses. A report strip and responsive columns separate incident exposure, selected relationships and standby guidance. The labeled relationship list replaces the fixed SVG layout, preserving native keyboard controls and text paths. Provider and city aliases are presentation only. The original graph IDs remain in evidence. Shared-site warnings reuse bounded compareBackups on exposed applications. Ownership never enters exposure propagation. Fixture evidence has no external provenance.
+
+The Financial Cyber Digital Twin, Global Cyber Constellation, Cyber Intelligence Atlas and Parallel Realities Simulator share the investigation concept. Cyber Decision Lens changes perspective. Contextual Trust Drift, Evidence Lens, Contextual Rovo Intelligence and Secure Action Orchestration remain future views or services. Future Jira intake must establish trusted installation, user and permissions before binding an incident to this model. Keep evidence references and calculation versions with the investigation and reauthorize every write server-side.
+
+## Jira-first decision after local M2 acceptance
+
+Keep the Financial Cyber Digital Twin as the shared model. Global Cyber Constellation and Cyber Intelligence Atlas are planned interactive views of that model. Parallel Realities Simulator compares scenarios and Cyber Decision Lens preserves context. Accessible relationship rows must complement those visualizations permanently, with equivalent selection, paths and text status. Synchronize selection and focus across views. Plan host theme integration using Atlassian semantic tokens for surfaces, text, borders, focus and status. Adapt Financial Cartography accents for contrast in both themes. The current standalone screenshots show only the dark presentation.
+
+## M3 read-only incident handoff
+
+Two existing resolver registrations bind the surface server-side. Both retain getText and use analyzeIncident. src/jira-read.js supplies getAppContext and a tagged Jira route to src/incident.js. The panel sends an empty object. The server uses the issue ID and key in the Forge resolver extension. It checks the principal, environment, Jira site ARI, active installation ID and matching cloud context. The only added classic permission, read:jira-work, supports GET /rest/api/3/issue/{id}?fields=issuetype,labels as the invoking user. The scope can read more than these fields, so the adapter fixes the route and field set. No app-level fallback, external egress, persistence or writes.
+
+The mapping requires the English type Incident, subtask false, and one aftershock-demo- label matching aftershock-demo-novacloud-london. Replace mapIncident with reviewed installation-specific configuration for other scenarios. Existing bounded Meridian traversal and primary/standby comparisons run on the server. The panel gets a compact projection. The linked Custom UI gets the authorized synthetic exposure trace for the same version and performs interactive drill-downs locally.
+
+The server constructs /jira/apps/{appId}/{environmentId}/incident/{locator}. router.navigate opens it. view.createHistory handles navigation and stale responses are discarded. The numeric issue ID and installation-bound digest are public routing data. A fresh asUser read and mapping check are mandatory. The global root stays synthetic. Top-level Vite development bypasses all host APIs. Native components inherit Jira styling and Custom UI enables view.theme.enable after dynamic Bridge loading, with light and dark Financial Cartography tokens.
+
+References: [resolver context](https://developer.atlassian.com/platform/forge/runtime-reference/forge-resolver/), [app context](https://developer.atlassian.com/platform/forge/runtime-reference/app-context-api/), [requestJira](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/), [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get), [global page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-global-page/), [themes](https://developer.atlassian.com/platform/forge/design-tokens-and-theming/).
+
+## M4 implemented model | exposure-v1
+
+The baseline is relative to report time T+0 over 24 hours. There is no observed outage timestamp. Each response assumes a single interruption starting at T+0 for all originally linked services. These assumptions are illustrative and deliberately independent of how many paths remain after containment. No probability, loss history, customer cohort count, FX rate or live business data is inferred.
+
+| Synthetic service | Revenue USD/hour | Lost share | Scheduled USD/hour |
+| --- | ---: | ---: | ---: |
+| Settlement coordination | 40,000 | 75% | 8,000,000 |
+| Merchant availability | 40,000 | 50% | 0 |
+| Investment decision support | 20,000 | 50% | 0 |
+
+Distinct revenue streams yield USD 60,000 per interrupted hour. Assume settlement represents all payment principal and count it only there. Zero scheduled value elsewhere means excluded from this illustrative volume calculation. Service rates and cost inputs are nonnegative integers capped at 10^12 cents, loss shares at 10,000 basis points, downtime at 1,440 minutes and team time at 24 hours. Reject extra or missing fields, fractional inputs and duplicate services. At most 24 services. Multiply in BigInt, round half up per service per category and serialize cents as decimal strings. Display uses USD to two decimals.
+
+For each service, multiply hourly revenue by loss basis points and minutes, then divide by 600,000. Compute hourly display independently using 10,000 as divisor. Scheduled value uses rate times minutes divided by 60. Charge one team at USD 1,500/hour plus one fixed expense. One synthetic contract charges USD 25,000 capped at 20,000 for strictly more than 60 minutes. Total equals lost revenue plus team and fixed expenses plus penalty. Scheduled value is excluded.
+
+| Response | Minutes | Team hours | Fixed USD | Graph policy |
+| --- | ---: | ---: | ---: | --- |
+| Monitor | 90 | 2 | 0 | Recompute unchanged active routes |
+| Full isolation | 180 | 8 | 8,000 | Cut every operational edge entering the target |
+| Selective isolation | 60 | 5 | 5,000 | Cut target links of providers sharing primary and backup infrastructure |
+| Standby attempt | 120 | 6 | 6,000 | Block activation and price an unsuccessful attempt on unchanged active routes |
+
+simulate validates meridian-v1 and its baseline relations, then uses compareBackups and reverse traversal for each fork. Only cloned active adjacency lists change. Ownership and standby remain outside propagation. Isolating shared routes removes Settlement Hub and downstream Merchant Gateway paths while Portfolio Insight retains its FinAssist route. SwiftBridge and DataSphere both use NC-LDN-1. A cheaper response or zero remaining modeled paths cannot establish safety. Confirm scope, actual service availability, independent fallback, readiness, contractual eligibility and rates with accountable owners.
+
+For a mapped Jira global page the server supplies the snapshot after the M3 checks. The native panel stays compact. Standalone and synthetic sandbox simulations run the same pure functions locally. Finance selection is retained while hidden and reset when the investigation ends. Only the versioned NovaCloud London mapping is supported.

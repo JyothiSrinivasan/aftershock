@@ -4,15 +4,15 @@ modules:
       resource: aftershock-global-page
       resolver:
         function: resolver
-      title: Aftershock
+      title: AFTER SHOCK
   jira:issuePanel:
     - key: jira-issue-panel
       resource: main-ui-kit/entry-2
       resolver:
         function: resolver-2
       render: native
-      title: Issue panel
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      title: AFTER SHOCK Incident Intelligence
+      icon: resource:aftershock-global-page;emblem.svg
   function:
     - key: resolver
       handler: jira-global-page.handler
@@ -26,6 +26,9 @@ resources:
     entry:
       entry: jira-global-page.jsx
       entry-2: jira-issue-panel.jsx
+permissions:
+  scopes:
+    - read:jira-work
 app:
   runtime:
     name: nodejs26.x

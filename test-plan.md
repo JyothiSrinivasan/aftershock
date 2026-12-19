@@ -78,8 +78,90 @@ For bundle evidence, invoke Vite's JavaScript `build()` with the existing produc
 
 `npm.cmd ls --depth=0` is insufficient to validate every peer range. `npm.cmd ls react --all` currently exits 1 with invalid React 18.3.1 peers because legacy leaves declare React 16; do not suppress this. threat-model.md records the two exact warning paths, supporting advisory/patch evidence and native/deployed coverage gaps. FSRT/OpenGrep did not run; no SAST pass is claimed.
 
+## Milestone 2 local verification and later authorized runtime checks
+M2 tests preserve every M1 test and add schema/reference/mode/duplicate bounds, exact synthetic inventory, directed direct/indirect BFS, shortest-path ordering, diamond deduplication, true cycle detection, ownership/standby/unrelated exclusion, unknown/recovery semantics, common-mode and independent/missing-infrastructure comparisons, path reconstruction, native/SVG entity selection, scenario/lens context, comparison/highlight and reset consistency. Fail-closed future-service tests deny missing/spoofed identities, tenant/install mismatches and malformed actions; **no sensitive resolver exists**, so these are nonavailability tests, not successful authentication/tenant isolation integration tests. No new resolver output exists to validate; future endpoints require actual trusted identity/installation/role and input/output authorization tests before exposure.
+
+Run `npm.cmd run verify`, `pwd`, attribution variable, `forge.cmd lint`, `git diff --check`; confirm manifest/package/lockfile/issue-panel/rollback diff is empty. Optional `npm.cmd run dev` serves browser-only synthetic interactions locally; outside Jira the truthful bridge error is expected. No deployment occurs in scripts. No dependencies or scopes added.
+
+After **separate deployment authorization**, verify in Jira: select division/vendor/application/service; simulate NC-LDN-1 and confirm 3 potential application exposures / 3 services (2 via primary provider, 1 via another app); trace Merchant Gateway → Settlement Hub → SwiftBridge settlement → NC-LDN-1. Compare Settlement Hub primary and standby to see NC-LDN-1 on both; highlight both actual paths. Compare Claims Workbench: disjoint modeled endpoints must not appear as verified failover. Switch lenses without losing scenario/path. Reset clears incident/selection/comparison/highlight, not the lens. Unknown/non-exposed entities must not be presented as confirmed safe or recovered.
+
+Check SVG Enter/Space and native select/list alternatives with keyboard/screen reader, live scenario counts, visible focus, contrast and reduced motion. At 400×785 and 320px/wide viewports and 200% zoom, verify no unnecessary horizontal overflow (code mitigation is not runtime proof). Inspect selected iframe Console/Network/CSP again, perform controlled bridge failure/retry and native UI Kit panel regression. Record M2 results separately from M1 v2.1.0 owner evidence. No M2 browser/deployed acceptance or performance measurement has been performed.
+
 ## Future deterministic and adversarial evaluation
 Implement graph fixture expected reachable sets/paths/common-mode intersections, region/time/standby separation, ownership negative case and cycles. Test all four scenarios against a frozen baseline. Finance tests use independent integer calculations, rounding boundaries, caps, zero/extremes, currency separation, loss/value distinction and deduplication. Trust Drift tests hash/canonicalization stability plus materiality rules. Recovery tests eligibility vs authorization, independent actor, stale context, replay and idempotency. Multi-installation/entity permissions and Rovo/MCP injection tools must share negative authorization suites. research.md defines comparison metrics; no efficacy measurements exist in M1.
 
 ## Results record
 Actual outcomes and command failures/fixes are recorded in tasks.md after execution. Owner-confirmed: Jira Custom UI rendering, resolver success, Recovery lens and truthful foundation messaging. Owner-confirmed ASH-1 evidence adds UI Kit functional regression (5/5), selected-context console/CSP observations and HTTP 200 resource requests. Still incomplete: broader browser-context coverage, controlled connection failure/recovery, accessibility and responsive acceptance; horizontal overflow is known at 400 × 785. The roadmaps-upsell-related 404 remains unattributed. Future authorization/storage/Rovo/Teamwork Graph/MCP and financial/dependency algorithms are not implemented. Competition rules/exact cutoff remain unverified; owner states December 23, 2026 IST deadline. Security findings and external-release HOLD remain in force.
+
+## M2 customer journey regression
+
+Run npm.cmd run verify. Open the standalone Vite page at 1440 by 900 and 400 by 785. Check the initial synthetic label, Tab order and Enter activation. Simulate NovaCloud and verify three applications and three services, including Merchant Gateway via Settlement Hub and Portfolio Insight via FinAssist. Inspect Claims Workbench and confirm unknown safety alongside unchanged totals. Trace Settlement Hub, compare and highlight SwiftBridge then DataSphere. Switch to Finance, verify the highlighted route persists and reset. Check document width at each step, capture initial, incident and comparison screens, review them visually and inspect uncaught exceptions. Repeat in Jira after authorized deployment. Local results cannot close embedded acceptance.
+
+## M2 engineering checkpoint
+
+The owner accepted local M2 and the previous 80/80 verification. Engineering reviewed six previously captured screenshots (1440 and 400 widths, start, incident and backup). They show grouped findings, shared-site risk, Finance context and stacked narrow layouts with substantial vertical scrolling. No separate owner confirmation of individual visual details was supplied. No new browser run in this checkpoint. Screenshots remain local and ignored. Jira-hosted acceptance must repeat the journey in both themes including live theme changes, keyboard and screen reader parity, 400 by 785 iframe reflow, actual bridge success/failure and native panel regression.
+
+## M3 Jira-hosted development acceptance after separate deployment and upgrade approval
+
+1. Verify the existing development installation and read:jira-work consent. Confirm that the issue panel opens with no analysis until the primary action. Check light and dark themes, keyboard operation and the 400 by 785 layout.
+2. On a permitted non-subtask Incident with only aftershock-demo-novacloud-london among demo labels, expect three applications and three services. Verify Payment settlement coordination, Merchant payment availability and Investment decision support. Verify Settlement Hub shared risk and evidence identifying NC-LDN-1. No actual recovery or financial result is asserted.
+3. Follow Open full investigation. Confirm the same Jira key and counts, Merchant Gateway via Settlement Hub, Portfolio Insight via FinAssist, both Settlement routes, Claims Workbench unknown, lens continuity, refresh and browser history. Confirm host theme changes without reloading.
+4. Test an unrelated type, missing label, conflicting demo labels and inaccessible or deleted issue. Remove the label after opening the panel and reload the link. Results must be withheld. Test a malformed link, a second restricted user, revoked issue visibility and a different authorized test installation where available. No cross-site findings or raw error details should appear.
+5. Record actual Jira consent, context compatibility, route handling, status and accessibility results without recording identifiers or credentials. Check standalone simulation and the global root separately. Any missing required runtime context must block analysis pending investigation.
+
+## M3 acceptance evidence | 19 December 2026
+
+Owner-observed on the development installation with one administrator account. These results supersede the earlier pending status for these cases only.
+
+| Jira case | Owner-confirmed result |
+| --- | --- |
+| ASH-2 mapped Incident | Native analysis showed three potentially exposed applications and three services, shared primary and standby infrastructure risk and technical evidence. Full investigation retained ASH-2. Light and dark compatibility visually verified. |
+| ASH-1 Task | Rejected as unsupported. |
+| ASH-3 unmapped Incident | Rejected without fabricated findings. Owner documented the result and completed the work item. |
+
+The last two cases exercise mapping rules with an authorized user. No live permission denial was tested. The owner has no second account. Once available, use an independently authenticated user who can open the app but lacks visibility of the non-public issue. Confirm direct Jira denial, then open the same deep link and confirm no key, counts, evidence or navigation data in the resolver response. Repeat after revoking access and reloading. Do not use a second session of the administrator as the negative control.
+
+Local npm.cmd run verify passed 122 tests. tests/resolver-access.test.js exercises both real resolver registrations through the installed Forge resolver package with mocked runtime, tagged route and Jira reads. It checks missing principal, altered identifiers, installation mismatch, invalid payloads, fresh access after successful analysis, denied body handling, missing consent exceptions, malformed JSON and substituted issue identity. These are controlled local checks only.
+
+## M4 regression and acceptance
+
+Run npm.cmd run verify, forge.cmd lint and git diff --check. tests/finance.test.js covers exact arithmetic, rounding, invalid input, time bounds, SLA threshold/cap, duplicate services, unchanged history, isolation, blocked standby, a new alternative dependency, incomplete topology and missing pricing. tests/jira-workspace.test.jsx verifies mocked route continuity, denial and mapping removal. These are not live Jira tests.
+
+Local Chrome at 1440 by 900 and 400 by 785 with dark and light data-color-mode overrides: simulate, trace Merchant Gateway, enter Finance, inspect each hypothetical, select selective isolation, switch to Recovery and back, verify preserved selection and reset. Check tab activation, visible focus, evidence disclosures and screen reader output manually. After separately approved deployment repeat on ASH-2, check the actual Jira themes and native panel, verify ASH-1 and ASH-3 return no estimates and repeat restricted-user checks when another account exists.
+
+| Response | Remaining applications/services | Lost revenue | Recovery | SLA | Total USD | Separate transaction USD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Monitor | 3/3 | 90000 | 3000 | 20000 | 113000 | 12000000 |
+| Full | 0/0 | 180000 | 20000 | 20000 | 220000 | 24000000 |
+| Selective | 1/1 | 60000 | 12500 | 0 | 72500 | 8000000 |
+| Blocked standby attempt | 3/3 | 120000 | 15000 | 20000 | 155000 | 16000000 |
+
+### M4 owner acceptance and independent verification
+
+The owner accepted the local Finance lens and Parallel Realities view, including the approved A-heartbeat emblem, AFTER SHOCK wordmark, visible assumptions and before/after paths. The amounts below are synthetic USD.
+
+| Response | Owner-confirmed result |
+| --- | --- |
+| Continue monitoring | $113,000, 90 minutes, three services still linked |
+| Full isolation | $220,000, 180 minutes, zero services still linked |
+| Selective isolation | $72,500, 60 minutes, one application and one service still linked |
+| Standby failover | Blocked. $155,000 is the hypothetical cost of a failed attempt. |
+
+The owner verified Investment decision support → Portfolio Insight → FinAssist inference → NC-LDN-1 remains under selective isolation. The owner independently checked $60,000 lost revenue + $12,500 recovery + $0 SLA = $72,500. The $8 million potentially disrupted transaction value stays separate. Earlier potential exposure remains visible and recovery remains unverified.
+
+Engineering reran 149 tests across 12 files with zero failures. A separate in-memory check compared all four time, cost, volume and remaining application/service counts with the expected table. It checked the exact selective path, unchanged serialized fixture and blocked standby retaining baseline exposure. At 0, 59 and 60 minutes the penalty was zero. At 61 and 1,440 minutes it was capped at $20,000. Setting all scheduled transaction rates to zero left cost unchanged at each boundary. These extra checks are outside the 149-test count.
+
+The standalone isolation and linked-page permission tests used mocks. They do not constitute M4 hosted acceptance or live restricted-user verification.
+
+## M4 hosted functional acceptance
+
+**Complete · Forge development 3.1.0 · recorded 20 December 2026.** The owner reported 16 of 16 functional checks passed based on screenshots and application output. The entries below group the observations supplied by the owner. They are separate from local tests and are not an independent hosted rerun.
+
+- ASH-2 native analysis showed three potentially exposed applications and three business services. The investigation retained the Jira incident context.
+- The golden A-heartbeat emblem, AFTER SHOCK wordmark and Financial cyber resilience subtitle rendered correctly. The owner visually checked light and dark themes.
+- The synthetic USD results matched local acceptance. Continue monitoring was $113,000, full isolation $220,000, selective isolation $72,500 and blocked standby failover $155,000 for a hypothetical failed attempt.
+- Financial assumptions and dependency path comparisons rendered correctly. Finance → Recovery → Finance retained the selected scenario.
+- ASH-1 displayed “This demonstration supports the Incident issue type only.”
+- ASH-3 displayed “No unique demo mapping. Use the single label aftershock-demo-novacloud-london on the designated demonstration incident.”
+
+These functional results supersede earlier M4 hosted-pending notes. They do not establish live restricted-user denial, cross-installation isolation, permission revocation, accessibility conformance, actual recovery or production security. External release remains on HOLD.

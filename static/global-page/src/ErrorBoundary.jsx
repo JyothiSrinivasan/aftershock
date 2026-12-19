@@ -13,7 +13,7 @@ export class ErrorBoundary extends React.Component {
     if (this.state.failed) {
       return (
         <main className="render-error" role="alert">
-          <p className="eyebrow">AFTERSHOCK / VIEW UNAVAILABLE</p>
+          <p className="eyebrow">AFTER SHOCK / VIEW UNAVAILABLE</p>
           <h1>The workspace could not be rendered.</h1>
           <p>No operational action was performed. Reload to try again.</p>
           <button type="button" onClick={() => window.location.reload()}>Reload workspace</button>

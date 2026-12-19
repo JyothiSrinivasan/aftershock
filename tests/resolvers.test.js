@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+vi.mock('@forge/api', () => ({ default: {}, route: vi.fn(), getAppContext: vi.fn() }));
+
 // Capture registration without depending on Forge's deployed invocation envelope.
 vi.mock('@forge/resolver', () => ({
   default: class Resolver {
@@ -15,7 +17,7 @@ describe('preserved resolver behavior', () => {
     const { handler } = name === 'jira-global-page'
       ? await import('../src/resolvers/jira-global-page.js')
       : await import('../src/resolvers/jira-issue-panel.js');
-    expect(Object.keys(handler)).toEqual(['getText']);
+    expect(Object.keys(handler)).toEqual(['getText', 'analyzeIncident']);
     expect(handler.getText({ payload: { sensitive: 'not-for-logs' } })).toBe('Hello, world!');
     expect(log).not.toHaveBeenCalled();
   });

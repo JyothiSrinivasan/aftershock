@@ -83,8 +83,34 @@ Milestone 2 is ready for **scope approval**, not implementation started: priorit
 Proposed commit subject (not executed): `feat: establish Aftershock Milestone 1 Custom UI foundation`
 Suggested body: preserve Forge identity and UI Kit rollback; add branded Custom UI and connectivity tests; document architecture/security baseline and owner-confirmed development evidence; retain overflow, manual acceptance gaps and external-release HOLD.
 
-## Next milestone backlog (do not start automatically)
-1. Implement versioned synthetic fixture and independent graph ground truth, typed traversal/path/cycle/common-mode tests.
+## Milestone 2 local implementation checkpoint — 19 December 2026
+Owner-authorized bounded implementation from clean M1 commit `09bfab3c017365b192ad8a8ee2005f1604dfdff0`; no M2 deployment, install, Git write or subsequent milestone started. Historical M1 observations/security findings above remain valid for their recorded version only.
+
+- [x] Review requirements/design/threat/test/source and record scope conflicts: M1 no-investigation limit superseded only for bounded M2; direct graph hops differ from application-primary-provider relationships. Keep capability-level reliance separate from provider ownership.
+- [x] Implement frozen `meridian-v1` fixture: **57 nodes** (1 organization, 5 divisions, 7 vendors, 12 apps, 12 services, 14 capabilities, 6 infrastructure endpoints) and **117 edges** (56 active operational, 12 standby, 49 ownership). Stable IDs, synthetic labels, owner/classification/criticality/regions and primary/backup capability references.
+- [x] Implement schema/reference/bounds validation, deterministic forward/reverse BFS, one shortest path per reachable entity, iterative reachable-cycle detection, duplicate/ownership/standby exclusion, backup closure/intersection with both paths and explicit unknown/incomplete results.
+- [x] Unified selection/scenario/path/comparison state; native selector and keyboard SVG, relationship/path inspection, scenario/reset, shared lens context. Counts and incident effects derive from graph, not narrative constants.
+- [x] Scenario: reported synthetic **NC-LDN-1** incident yields potential exposure for **APP-04 Settlement Hub**, **APP-09 Portfolio Insight**, **APP-05 Merchant Gateway**, and their three services. Two apps via primary capability, one via another application. SwiftBridge and DataSphere settlement closures share NC-LDN-1; no automatic compromise or recovery inference. Claims Workbench closures are disjoint in model only.
+- [x] Mitigate 400×785 overflow with shrinkable layout children, wrapping technical text/paths, width-bounded SVG/select and mobile metadata. **Runtime fix not verified**; manual retest remains open.
+- [x] Preserve manifest/app ID/runtime/module/resolver/permissions/egress/issue panel/rollback, root dependencies and lockfile. No new graph/animation library.
+- [x] Protected endpoints remain **unavailable**: no new resolver registered. Public browser-local synthetic fixture only; deny-all service seam and forged identity/tenant/install/malformed tests. These prove nonavailability, **not implemented trusted identity, tenant isolation or RBAC**. Actual protected endpoint security remains a blocker before backend data/action exposure. See design.md ADR-004 and threat-model.md.
+
+### Actual local verification
+- First focused graph/security run: 41 passed, 2 failed. Corrected stable distance/ID output ordering and a mistaken test assumption that an affected backup capability itself should be excluded (only standby application propagation is excluded). Added an isolated standby-negative test. No hardcoded incident outputs.
+- `npm.cmd run verify`: **passed**, **76/76 tests across 6 files**, including all original **26 M1 tests** unchanged. JavaScript/React-hook lint, production build and app/asset/rollback invariants passed.
+- Production build: 160 modules transformed; index.html 0.57 kB, CSS 9.63 kB, bridge chunk 28.16 kB, main JS 231.57 kB (gzip 72.95 kB). Relative nonempty assets; no source maps/inline scripts/remote CSS.
+- `forge.cmd lint`: **passed**, “No issues found.” `git diff --check`: **passed**. No deploy performed. Git diff against manifest, package/lockfile, UI Kit sources, original handlers/resolvers and all M1 test files is empty.
+- Bounded tracked/nonignored candidate secret-pattern scan: **0 matches**; unintended artifact scan: **0**. No credentials accessed. Documentation-only final status edits do not change the verified application/build. No files staged, committed or pushed.
+- One direct Node ESM fixture-inspection command emitted MODULE_TYPELESS_PACKAGE_JSON warning because the root package intentionally preserves Forge starter module conventions. Vite/Vitest build/tests succeed; do not change root package module type solely to suppress this diagnostic warning.
+- No performance/efficacy measurement, real-browser responsive proof, deployed Forge M2, accessibility conformance or actual backend authorization/tenant isolation claim. No new dependency audit performed; M1 advisory/legacy peers remain unresolved and external-release HOLD unchanged.
+
+### M2 handoff / remaining limitations
+Run local scripts from README/test-plan. Native selector/SVG scenario interactions can be tested using `npm.cmd run dev`; outside Jira, bridge failure is truthful/expected. A later **separately authorized** development deployment is required for iframe/CSP, issue panel regression, connection failure/recovery and 400×785/320px/wide/zoom/keyboard/screen-reader checks. The still-deployed v2.1.0 does not contain M2.
+
+No all-path enumeration, temporal/region query filters, zoom/pan, concentration score, persistence, financial loss engine, Rovo/MCP/Teamwork Graph or recovery orchestration was added. These remain bounded future work, not simulated completion. Recommended next step is owner review and authorization for M2 development deployment/manual verification; before any sensitive backend, establish trusted Forge actor/installation and role policy with authorized-path and cross-tenant negative tests.
+
+## Product backlog (subsequent work requires separate authorization)
+1. M2 implements the bounded synthetic fixture and graph ground truth; next validate it in an authorized Jira development deployment and close manual accessibility/overflow/failure-recovery acceptance.
 2. Implement server identity/tenant/role boundaries and storage lifecycle only after current API verification and scope approval.
 3. Implement deterministic finance/scenario services and independent expected-value tests; data-bound accessible canvas.
 4. Add Evidence Lens, Trust Drift materiality and recovery policy/SoD/replay/idempotency tests before state-changing tools.
@@ -93,3 +119,127 @@ Suggested body: preserve Forge identity and UI Kit rollback; add branded Custom 
 7. Verify competition rules, prepare truthful demo/submission artifacts, run counterbalanced synthetic evaluation.
 
 Development work items must remain separate from future fictional incident/vendor/application/remediation records. No Jira/Confluence writes were performed by this agent; the owner reports ASH-1 evidence recorded and status set to Done. The separately authorized development deployment is recorded above; no further deployment, app install/upgrade, permission/egress change, Git write, credential access, repository-visibility change or paid service is authorized by this checkpoint.
+
+## Prioritized delivery after local M2 (separate approval required)
+
+1. Establish trusted Forge installation and user context, deny-by-default policy and negative cross-tenant tests. Then read one permitted Jira incident with explicit scope approval and map it to a reviewed dependency.
+2. Calculate one reproducible financial range, showing assumptions and separating disrupted value from loss. Compare two responses in Parallel Realities using identical inputs.
+3. Attach permission-checked Confluence evidence with source versions. Ground a read-only Rovo Investigator explanation in those references, with abstention when unsupported.
+4. Gate one Jira remediation behind fresh authorization, human confirmation, idempotency and audit. Verify recovery independently before changing status.
+5. Polish the shared route visualization and complete keyboard, narrow Jira frame and assistive technology testing across the full journey.
+6. Resolve upstream advisory and peer findings or document accountable risk acceptance. Recheck deployed behavior, permissions, competition rules, deadline and submission evidence. External release remains HOLD throughout.
+
+## M2 local customer experience checkpoint
+
+npm.cmd run verify passed 80/80 tests, lint, production build and artifact checks. Chrome at 1440 by 900 and 400 by 785 passed the standalone journey in test-plan.md, including both route highlights, Finance continuity and reset. Tab moved from simulation to reset and Enter was exercised. No uncaught exception or document overflow observed at checked states. Full-page screenshots in the project root use m2-{1440,400}-{start,incident,backup}.png. Visual review of desktop incident and narrow backup confirmed readable wrapping. Expanded mobile comparison requires vertical scrolling. This supersedes earlier local browser evidence gaps only. Jira acceptance, comprehensive accessibility and release approval remain open. No new dependency audit or deployment.
+
+## M2 engineering checkpoint and proposed Git plan
+
+Owner accepted M2 locally. Jira-hosted acceptance remains pending. Jira-first direction approved. The previous 80/80 result was reproduced with npm.cmd run verify including lint, build and artifact checks. Forge lint passed. Both dependency audits reported eight high package entries. See threat-model.md for the open advisory, peers and coverage gaps. External-release HOLD. No M3 authorization.
+
+The superseded M2-only staging instructions have been retired. Use the M4 private checkpoint plan below.
+
+## M3 local engineering record
+
+The earlier M2 staging list is historical and must not be applied to this mixed working tree. M2 baseline npm verification passed 80/80, Forge lint passed and git diff --check passed. The bounded secret review repeated the three known false positives. Both audits retained eight high package entries from the one documented advisory. Existing React peer conflicts remain open.
+
+M3 local SDK and read-scope edits were approved. Verification reached 113 tests including mocked Jira, UI Kit and history tests. Standalone Chrome passed the synthetic journey at 1440 by 900 and 400 by 785. Forge lint reported zero errors, zero warnings and one outstanding MAJOR_VERSION_RULE approval due to scope modification. No hosted tests, deployment, install, Git writes or M4 work. External release HOLD. Follow test-plan.md after separate authorization.
+
+## M3 final review | 19 December 2026
+
+Supersedes the earlier pre-deployment checkpoint. Forge development 3.0.0 was deployed and the existing Jira installation upgraded to major 3. The owner confirmed ASH-2 analysis, ASH-1 unsupported type and ASH-3 unmapped rejection. See test-plan.md for the evidence boundary. Local branding changes after deployment are outside that hosted confirmation.
+
+npm.cmd run verify passed 122/122 across 11 files (113 retained plus nine resolver cases), ESLint, production build and artifact assertions. Forge lint passed. Full and production npm audits each exited 1 with eight high package entries. The review changed tests and documentation only. M3 functional acceptance is supported for the tested administrator workflows. Restricted-user and cross-installation live verification remain open. Isolated local M4 work on synthetic data can proceed after separate authorization. No new protected data flows or elevated privileges are cleared. External release HOLD remains in effect.
+
+## M4 local checkpoint
+
+Existing unstaged work preserved with no unmerged entries. Added deterministic synthetic cost modeling, four retraced response comparisons and an interactive Finance view inside the investigation. npm.cmd run verify passed 149 tests across 12 files (122 existing plus 27 new), lint, production build and artifact checks. Forge lint reported no issues and Git whitespace checks passed. Local headless Chrome verified the four amounts, continuity, reset and document width in both theme previews at desktop and narrow widths. Hosted M4, assistive technology and restricted-user acceptance remain pending. No deployment, installation upgrade, Git writes, new scope or later milestone. External release HOLD.
+
+## M4 owner acceptance and deployment gate
+
+Local visual acceptance complete. npm.cmd run verify passed 149/149, ESLint, Vite production build and artifact checks. Forge lint and git diff --check passed. See test-plan.md for scenario evidence and threat-model.md for failed audit and peer checks. Ready for a separately authorized development deployment with synthetic data only. No M4 deployment or M5 work in this review. External release HOLD.
+
+### Final polish suggestions only
+
+- Use “Assumed downtime” and “Modeled cost” consistently. Label standby “Blocked · failed-attempt estimate” and zero links “No modeled path · recovery unverified”.
+- Label the shared bar scale “Estimated cost (USD)”. Keep disrupted value outside that scale. Pair baseline and remaining service counts with text and highlight the retained route with a line pattern as well as color.
+- Validate the comparison at narrow Jira widths, keyboard focus and both host themes before finalizing any presentation changes.
+
+## M4 private checkpoint plan
+
+- [x] Development 3.1.0 deployed on the existing major 3 installation. No installation upgrade was needed.
+- [x] Owner confirmed 16/16 hosted functional checks. See test-plan.md for the grouped evidence. This closes M4 functional acceptance only.
+- [ ] Separate approval required for staging, commit, tagging or push. Keep GitHub private. No public distribution until a final security and secret review and explicit release approval.
+
+Proposed single commit on main from 09bfab3c017365b192ad8a8ee2005f1604dfdff0 covering accumulated M2–M4 work, including the earlier authorized SDK, scope, branding and standalone changes.
+
+**Proposed subject** — feat: checkpoint Jira incident intelligence and Parallel Realities through M4
+
+### Exact proposed paths
+
+```text
+.gitignore
+AGENTS.md
+README.md
+design.md
+manifest.yml
+package-lock.json
+package.json
+requirements.md
+research.md
+scripts/verify-artifacts.mjs
+src/frontend/main-ui-kit/jira-issue-panel.jsx
+src/incident-messages.js
+src/incident.js
+src/jira-read.js
+src/resolvers/jira-global-page.js
+src/resolvers/jira-issue-panel.js
+src/security/investigation-boundary.js
+static/global-page/index.html
+static/global-page/public/emblem-dark.svg
+static/global-page/public/emblem-light.svg
+static/global-page/public/emblem.svg
+static/global-page/src/App.jsx
+static/global-page/src/DependencyMap.jsx
+static/global-page/src/ErrorBoundary.jsx
+static/global-page/src/Finance.jsx
+static/global-page/src/Investigation.jsx
+static/global-page/src/JiraWorkspace.jsx
+static/global-page/src/connection.js
+static/global-page/src/domain/ecosystem.js
+static/global-page/src/domain/finance.js
+static/global-page/src/domain/graph.js
+static/global-page/src/domain/realities.js
+static/global-page/src/domain/validation.js
+static/global-page/src/domain/workspace.js
+static/global-page/src/main.jsx
+static/global-page/src/styles.css
+static/global-page/src/useConnection.js
+tasks.md
+test-plan.md
+tests/finance.test.js
+tests/graph.test.js
+tests/incident.test.js
+tests/investigation.test.jsx
+tests/issue-panel.test.jsx
+tests/jira-workspace.test.jsx
+tests/resolver-access.test.js
+tests/resolvers.test.js
+tests/security-boundary.test.js
+tests/standalone.test.jsx
+threat-model.md
+```
+
+### Reproduction and rollback
+
+After approval, confirm the base and empty index, compare the working tree with the 50 paths above, stage only those literal paths, review the entire staged patch and repeat secret and whitespace checks. Two source SVGs have a whitespace-only line at line 15. Review this before committing. Stop for any unexpected change. Recheck npm.cmd run verify and Forge lint before committing. With separate tag approval, create an annotated local tag m4-dev-3.1.0-accepted and record its full commit SHA and the development version.
+
+Validate that SHA in a clean separate checkout using Node 24.24.0, npm 11.21.3, the committed lockfile with npm.cmd ci, npm.cmd run verify and Forge CLI 16.2.0 lint. Record artifact hashes and deployment identifiers for future releases. The tag would describe a post-acceptance source checkpoint, not independently prove byte identity with the already deployed bundle.
+
+The current HEAD represents M1. There is no separate M3 commit or known tagged Forge build for 3.0.0. A return to M3 would require recovering or reconstructing and testing its source. For future M4 restoration use the approved checkpoint in a clean checkout and obtain separate deployment authorization. Git checkout alone never changes the hosted installation. No rollback was performed.
+
+### Checkpoint verification record
+
+On 20 December 2026, npm.cmd run verify passed 149/149 tests in 12 files, ESLint, production build and artifact validation. Forge lint reported no issues. Tracked git diff --check passed. The working tree contained 24 modified and 26 untracked candidates. Bounded scans of the candidate text and both reachable HEAD revisions found only the known public URL fragment and mocked response. Screenshots, audit outputs, dependencies and dist remain ignored. No credentials or sensitive logs were identified in the proposed paths. This does not replace final pre-publication review.
+
+Keep the ProseMirror advisory, React peer conflicts, unavailable static scanners and live authorization, tenant and accessibility gaps open as recorded in threat-model.md. External release HOLD remains active.

@@ -1,3 +1,4 @@
+import { incidentResolver } from '../jira-read';
 import Resolver from '@forge/resolver';
 
 const resolver = new Resolver();
@@ -7,5 +8,7 @@ const resolver = new Resolver();
 resolver.define('getText', () => {
   return 'Hello, world!';
 });
+
+resolver.define('analyzeIncident', incidentResolver('jira-global-page'));
 
 export const handler = resolver.getDefinitions();

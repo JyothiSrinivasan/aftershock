@@ -16,6 +16,9 @@ Package compatibility is checked against npm metadata and the installed tree/loc
 ## Focused dependency security evidence — 2026-12-19
 Retrieved GitHub's advisory API for [GHSA-c8x8-7fp4-3x9w](https://api.github.com/advisories/GHSA-c8x8-7fp4-3x9w), CVE-2026-104847, High/CVSS4 8.5; inspected the linked upstream clipboard-validation fix and 1.42.3 release commit. Queried official npm registry metadata for installed/current Forge, Atlaskit, ProseMirror and legacy React-peer packages. Findings, exact installed inventory, dependency paths, caveats and release disposition are in threat-model.md. This source review establishes advisory/metadata facts, not deployed exploitability, a clean dependency tree or a supported transitive override. NVD was linked but not separately reviewed.
 
+## Milestone 2 Forge security reference review — 2026-12-19
+Retrieved https://developer.atlassian.com/platform/forge/app-context-security/ and https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/ (HTTP 200). They distinguish resolver-supplied context from browser getContext/payload, but use differing breadth of warnings about secure fields. This review does not establish protected endpoint role/installation policy. M2 therefore exposes no new server data/action endpoint; pure browser-local synthetic analysis is not a tenant authorization claim. Current implementation/limitations: design.md ADR-004 and threat-model.md. No new dependency investigation, real tenant research or competition eligibility verification performed.
+
 ## Candidate primary research (reading/interpretation still pending)
 | Source | Primary reference | Proposed use / boundary |
 | --- | --- | --- |

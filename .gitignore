@@ -8,3 +8,8 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Local M2 browser evidence and security tool reports
+/m2-1440-*.png
+/m2-400-*.png
+/security-audit-artifacts/

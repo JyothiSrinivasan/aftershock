@@ -9,7 +9,8 @@ These project-specific rules take precedence over conflicting starter guidance b
 - Validate input/output schemas, bound payloads/computation, redact errors, and never log raw requests, credentials, evidence or prompts. No secrets in browser bundles.
 - Require reproducible tests and evidence-based completion reports; distinguish local checks from deployed verification. AI reasons; deterministic policies enforce; humans authorize.
 - Obtain explicit approval before deploying, installing/upgrading, changing permissions/egress, or performing Git write operations. Never access credentials for this milestone.
-- Milestone 1 is specifications, architecture and a branded connectivity shell only. Do not implement future investigations prematurely, invent integration results, use real customer/financial data, or expand unrelated scope.
+- Milestone 1 established specifications and a branded connectivity shell. Owner-authorized Milestone 2 permits a local synthetic ecosystem, bounded deterministic dependency intelligence and one interactive Custom UI workspace. No real data, financial engine, Rovo/MCP/Teamwork Graph or recovery orchestration. Do not invent integration results or expand unrelated scope.
+- Milestone 2 adds no data/action backend until trusted Forge identity, installation and deny-by-default authorization are established. Browser-only synthetic fixtures are public demonstration data, not protected tenant data. Disabled future endpoints must remain unavailable; tests of denial do not prove implemented tenant isolation.
 
 # Scenario
 

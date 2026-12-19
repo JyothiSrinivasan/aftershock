@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { checkConnection, CONNECTION_ERROR } from './connection';
 
-export function useConnection(attempt) {
+export function useConnection(attempt, standalone) {
   const [connection, setConnection] = useState({ status: 'loading' });
   useEffect(() => {
+    if (standalone) return;
     let active = true;
     const controller = new AbortController();
     setConnection({ status: 'loading' });
@@ -13,6 +14,6 @@ export function useConnection(attempt) {
     );
     // StrictMode remounts, retries and navigation must not receive stale results.
     return () => { active = false; controller.abort(); };
-  }, [attempt]);
-  return connection;
+  }, [attempt, standalone]);
+  return standalone ? { status: 'offline' } : connection;
 }

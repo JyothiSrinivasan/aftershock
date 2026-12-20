@@ -6,8 +6,8 @@ const lenses = ['Cybersecurity', 'Finance', 'Trust', 'Recovery'];
 const perspective = {
   Cybersecurity: 'Trace operational dependency paths and potential exposure. Reported incidents do not establish compromise.',
   Finance: 'Explainable exposure estimates separate cost from transaction value. Compare hypothetical responses after selecting an incident.',
-  Trust: 'Material changes will flag prior approvals for reassessment without rewriting their history.',
-  Recovery: 'Recovery eligibility will remain separate from independent human authorization.',
+  Trust: 'Check the source and limits of the evidence before relying on an explanation.',
+  Recovery: 'Check the evidence and coordinate remediation before requesting independent approval.',
 };
 
 export function App({ standalone = false, incident }) {
@@ -53,7 +53,7 @@ export function App({ standalone = false, incident }) {
                 {connection.status === 'error' ? 'Retry connection' : 'Check connection again'}
               </button>
             </section>
-          <p><strong>Workflow planned</strong> · Confluence evidence, Rovo explanations and authorized recovery are unavailable.</p>
+          <p><strong>Workflow planned</strong> · Confluence evidence and authorized recovery are unavailable. Rovo requires a linked Jira investigation and site access.</p>
         </details>
       </main>
       <footer><span>AFTER SHOCK / SYNTHETIC DEPENDENCY INTELLIGENCE</span><span>Synthetic by design. Evidence before action.</span></footer>

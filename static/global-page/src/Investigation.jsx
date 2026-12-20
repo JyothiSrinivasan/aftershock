@@ -1,4 +1,7 @@
-import React, { useMemo, useReducer } from 'react';
+import React, { useMemo, useReducer, useState } from 'react';
+import { Investigator } from './Investigator';
+import { Recovery } from './Recovery';
+import { Settlement } from './Settlement';
 import { Finance } from './Finance';
 import { simulate } from './domain/realities';
 import { compareBackups } from './domain/graph';
@@ -10,6 +13,7 @@ const names = (path) => path.map((id) => graph.nodes.get(id).name).join(' → ')
 const groups = [['organization', 'Organization'], ['division', 'Financial divisions'], ['vendor', 'Technology vendors'], ['application', 'Critical applications'], ['service', 'Business services'], ['capability', 'Provider capabilities'], ['infrastructure', 'Infrastructure']];
 
 export function Investigation({ lens, perspective, incident }) {
+  const [choice, setChoice] = useState('monitor');
   const [state, dispatch] = useReducer(investigationReducer, initialInvestigation, initial =>
     incident ? investigationReducer(initial, { type: 'simulate' }) : initial);
   const model = deriveInvestigation(state, incident?.trace);
@@ -34,12 +38,27 @@ export function Investigation({ lens, perspective, incident }) {
           <h2 role="status">{state.incident ? state.incident.label : 'No investigation selected'}</h2>
           <p>{state.incident ? 'Reported incident at one London site. Compromise remains unconfirmed.' : 'Explore the model or simulate a report at a London cloud site.'}</p>
         </div>
+      {incident && <Investigator key={[incident.key, lens, state.selectedId, choice].join('/')}
+        issueKey={incident.key} lens={lens} entity={model.selected?.name}
+        response={report?.scenarios.find(item => item.id === choice)?.title} />}
       {!incident && <div className="scenario-controls">
         <button type="button" className="primary-button" onClick={() => dispatch({ type: 'simulate' })}>Simulate NovaCloud incident</button>
-        <button type="button" onClick={() => dispatch({ type: 'reset' })}>Reset synthetic investigation</button>
+        <button type="button" onClick={() => { setChoice('monitor'); dispatch({ type: 'reset' }); }}>Reset synthetic investigation</button>
       </div>}
       </div>
-      {state.incident && <div hidden={lens !== 'Finance'}><Finance report={report} /></div>}
+      {state.incident && lens === 'Recovery' && (report
+        ? <Recovery incident={incident} report={report} choice={choice} />
+        : <p role="alert">Recovery blocked. Missing investigation data.</p>)}
+      {state.incident && lens === 'Trust' && <section className="panel">
+        {report && <Settlement incident={incident} report={report} />}
+        <h2>What can we verify?</h2>
+        <p>{incident ? 'Jira access and incident mapping checked when opened.' : 'Synthetic simulation only. No Jira evidence checked.'} Confluence evidence unavailable. Recovery unverified.</p>
+        <details><summary>Inspect evidence limits</summary>
+          <p>Fixture {ecosystem.version} · Site {state.incident.targetId} · {shared.length} applications with shared infrastructure.</p>
+          <p>Dependency paths show potential exposure. Estimates exclude transaction value. Check AI explanations against these paths and assumptions before acting.</p>
+        </details>
+      </section>}
+      {state.incident && <div hidden={lens !== 'Finance'}><Finance report={report} choice={choice} setChoice={setChoice} /></div>}
       {state.incident && lens === 'Finance' && <h2 className="baseline-heading">Original investigation · Before response</h2>}
       <div className="review">
       <div className="panel">

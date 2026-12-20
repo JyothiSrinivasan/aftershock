@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { graph } from './domain/workspace';
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -12,8 +12,7 @@ const explanation = {
   standby: 'Blocked · No switch is modeled. This prices an unsuccessful attempt. Confirm independent infrastructure and test recovery readiness first.',
 };
 
-export function Finance({ report }) {
-  const [choice, setChoice] = useState('monitor');
+export function Finance({ report, choice, setChoice }) {
   if (!report) return <p role="status">Financial comparison unavailable. Verify the model and service assumptions.</p>;
   const { scenarios, history, shared, contract, services } = report;
   const selected = scenarios.find(item => item.id === choice);

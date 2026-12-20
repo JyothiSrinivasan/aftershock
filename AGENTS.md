@@ -12,6 +12,10 @@ These project-specific rules take precedence over conflicting starter guidance b
 - Milestone 1 established specifications and a branded connectivity shell. Owner-authorized Milestone 2 permits a local synthetic ecosystem, bounded deterministic dependency intelligence and one interactive Custom UI workspace. No real data, financial engine, Rovo/MCP/Teamwork Graph or recovery orchestration. Do not invent integration results or expand unrelated scope.
 - Milestone 2 adds no data/action backend until trusted Forge identity, installation and deny-by-default authorization are established. Browser-only synthetic fixtures are public demonstration data, not protected tenant data. Disabled future endpoints must remain unavailable; tests of denial do not prove implemented tenant isolation.
 
+## Owner-approved scope clarification through M5.1
+
+The historical M2-only restrictions above are superseded only for M3 current-user Jira Incident reads, M4 deterministic synthetic financial scenarios and M5/M5.1 read-only Rovo investigation and local evaluation. Confluence remains disabled. All existing security controls, synthetic boundaries, approval gates and Jira-only compatibility remain in force. M6 permits synthetic settlement reassessment in the Trust lens, a global-page human decision resolver and installation-scoped KVS using the approved storage:app scope and @forge/kvs. M7 permits synthetic recovery readiness, independent modeled approval controls and read-only Jira remediation coordination. No financial or infrastructure execution, Rovo write actions or M8. External release HOLD.
+
 # Scenario
 
 You are a solution engineer building apps for the Atlassian Forge Cloud platform.

@@ -8,6 +8,8 @@ const validId = value => typeof value === 'string' && /^[1-9]\d{0,18}$/.test(val
 const validKey = value => typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,127}-[1-9]\d{0,18}$/.test(value);
 const label = 'aftershock-demo-novacloud-london';
 
+export { uuid, validId, validKey, mapIncident, findings };
+
 // Labels select a public demonstration model. They never grant permission.
 // Replace this mapping with an installation-scoped configuration in future.
 function mapIncident(fields) {

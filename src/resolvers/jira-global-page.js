@@ -1,4 +1,5 @@
 import { incidentResolver } from '../jira-read';
+import { settlementResolver, recoveryResolver } from '../settlement-resolver';
 import Resolver from '@forge/resolver';
 
 const resolver = new Resolver();
@@ -10,5 +11,8 @@ resolver.define('getText', () => {
 });
 
 resolver.define('analyzeIncident', incidentResolver('jira-global-page'));
+
+resolver.define('reviewSettlement', settlementResolver);
+resolver.define('reviewRecovery', recoveryResolver);
 
 export const handler = resolver.getDefinitions();

@@ -91,3 +91,14 @@ A licensed Jira user with issue visibility can explicitly analyze a mapped Incid
 ## M4 local acceptance criteria
 
 The owner permits a read-only synthetic extension to the Finance lens. Use the existing mapped Jira incident or explicit sandbox simulation. Show assumed downtime, revenue per hour lost, lost revenue, recovery, capped SLA cost, total USD cost and separate scheduled value. Model four hypothetical responses on independently traversed operational graphs. Preserve prior potential exposure and the selected investigation across lenses. A blocked standby attempt must not imply successful recovery. Missing coverage or pricing must withhold the estimate. No new permissions, inputs from Jira financial fields, writes or AI.
+
+## M5 · Jira-only intelligence
+
+- One native Investigator explains exposure, cost, trust and recovery from a mapped accessible Incident. Each request requires a fresh user-scoped Jira read. Reject invalid identity, installation, schema, mapping and unavailable data without issue details.
+- A lens question may carry the key alongside fixed text and M5.1 synthetic selection hints. Keep the Financial Cyber Digital Twin, Global Cyber Constellation, Cyber Intelligence Atlas and Parallel Realities in one continuous workspace. Rovo failure must leave all deterministic controls usable.
+- Show synthetic assumptions, shared infrastructure, blocked standby and excluded transaction value. Abstain from claims about real loss, compromise, policy compliance or recovery. No approvals, writes or external calls beyond the Jira read.
+- Owner decision keeps Confluence disconnected. Require redacted automatic test evidence and separate hosted validation before claiming agent quality.
+
+## M5.1 · Evidence integrity
+
+Require a fresh canonical key, UTC check time, random action correlation, synthetic incident ID, source classification and versioned financial evidence on success. Exclude actor and installation data. Require abstention for missing evidence, independent expected financial and dependency outcomes, bounded waiting and separation of local boundary tests from live evaluation. Preserve Jira-only access and the original graph and cost algorithms.

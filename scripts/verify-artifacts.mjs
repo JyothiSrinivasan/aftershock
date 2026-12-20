@@ -9,11 +9,22 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const manifest = parse(read('manifest.yml'));
 assert.equal(manifest.app.id, 'ari:cloud:ecosystem::app/936b276a-1dad-4f63-b879-112be261ebc1');
 assert.deepEqual(manifest.app.runtime, { name: 'nodejs26.x', memoryMB: 256, architecture: 'arm64' });
-assert.deepEqual(manifest.permissions, { scopes: ['read:jira-work'] });
+assert.deepEqual(manifest.permissions, { scopes: ['read:jira-work', 'storage:app'] });
 assert.deepEqual(manifest.modules.function, [
+  { key: 'rovo-read', handler: 'rovo.read' },
   { key: 'resolver', handler: 'jira-global-page.handler' },
   { key: 'resolver-2', handler: 'jira-issue-panel.handler' },
 ]);
+assert.equal(manifest.modules['rovo:agent'].length, 1);
+assert.deepEqual(manifest.modules['rovo:agent'][0].actions, ['read-aftershock']);
+assert.equal(manifest.modules.action.length, 1);
+const [action] = manifest.modules.action;
+assert.equal(action.key, 'read-aftershock');
+assert.equal(action.function, 'rovo-read');
+assert.equal(action.actionVerb, 'GET');
+assert.deepEqual(Object.keys(action.inputs), ['issueKey']);
+assert.equal(action.inputs.issueKey.type, 'string');
+assert.equal(action.inputs.issueKey.required, true);
 const globalPage = manifest.modules['jira:globalPage'];
 assert.equal(globalPage.length, 1);
 assert.deepEqual(globalPage[0], { key: 'jira-global-page', resource: 'aftershock-global-page', resolver: { function: 'resolver' }, title: 'AFTER SHOCK' });

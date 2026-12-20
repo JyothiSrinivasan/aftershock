@@ -17,7 +17,8 @@ describe('preserved resolver behavior', () => {
     const { handler } = name === 'jira-global-page'
       ? await import('../src/resolvers/jira-global-page.js')
       : await import('../src/resolvers/jira-issue-panel.js');
-    expect(Object.keys(handler)).toEqual(['getText', 'analyzeIncident']);
+    expect(Object.keys(handler)).toEqual(name === 'jira-global-page'
+      ? ['getText', 'analyzeIncident', 'reviewSettlement', 'reviewRecovery'] : ['getText', 'analyzeIncident']);
     expect(handler.getText({ payload: { sensitive: 'not-for-logs' } })).toBe('Hello, world!');
     expect(log).not.toHaveBeenCalled();
   });

@@ -2,6 +2,18 @@
 
 **AI-powered third-party cyber risk intelligence and operational resilience for global finance.**
 
+## M5.1 | Evidence integrity · local verification only
+
+The investigator now receives a checked Jira key, synthetic model assumptions, cost components and remaining paths. The selected entity and scenario are optional hints. If chat stalls, continue with the workspace or retry after eight seconds. Native answers and live authorization remain unverified. Confluence remains disabled. External release HOLD.
+
+Run the full verification command below to regenerate the ignored report. Check provenance.stable, both snapshot hashes and the test exit code. The evaluation covers selected boundary cases only. See [M5.1 verification](test-plan.md#m51-verification).
+
+## M5 | Secure Rovo Intelligence · local candidate · external release HOLD
+
+The hosted baseline remains M4 development 3.1.0. After separate deployment approval, open a mapped Jira Incident, analyze business impact, open the full investigation and choose **Ask Rovo** in a Decision Lens. It sends the issue key and a fixed lens question to native Rovo. Check explanations against the dependency paths and Parallel Realities. The Trust lens explains evidence limits. A standalone simulation has no Rovo button. No recovery actions or Confluence reads are available.
+
+Run `npm.cmd run verify` and `forge.cmd lint` from this directory. The ignored security-audit-artifacts/m5.json contains local outcomes only. See [hosted protocol](test-plan.md#m5-hosted-protocol), [platform constraints](research.md#m5-platform-review) and [security gates](threat-model.md#m5-action-boundary). No live M5 acceptance yet.
+
 ## M4 | Financial intelligence and Parallel Realities (hosted functional acceptance complete)
 
 On 20 December 2026 the owner reported 16/16 functional checks passed on Forge development 3.1.0. See [hosted evidence](test-plan.md#m4-hosted-functional-acceptance) and the [private checkpoint plan](tasks.md#m4-private-checkpoint-plan). Restricted-user, tenant isolation and accessibility validation remain open.

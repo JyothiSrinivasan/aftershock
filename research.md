@@ -54,3 +54,27 @@ Record raw trial IDs, dataset/model/policy/app versions, commands, environment a
 
 ## Feasibility and competition gates
 Confirm official Codegeist 2026 eligibility, category, bonus opportunities, submission format and stated December deadline before representing them as verified. Confirm Rovo agent availability and action authorization context on the target site. Evaluate supported Teamwork Graph APIs separately from the local dependency model; evaluate guarded MCP without adding a bypass to server policies. Marketplace distribution, Assets/JSM/Rovo Studio, globe/2.5D rendering and paid capabilities require a direct product benefit and separate approval where cost/permissions change.
+
+## M5 platform review
+
+- [Agent](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/) and [action](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-action/) are sibling modules. One GET action, one string input, one Forge function. [Invocation arguments](https://developer.atlassian.com/platform/forge/function-reference/arguments/) supply identity and install context. Validate the actual Rovo invocation shape in development. Missing site or user evidence must stop the read.
+- [Rovo Bridge](https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/rovo/) supports isEnabled and open in Jira. The latter resolves void. This path has no documented native answer interception or transcript collection. An Automation workflow would be a separate integration. [Installation walkthrough](https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-agent/) requires deployment, installation and user access.
+- [Function limits](https://developer.atlassian.com/platform/forge/limits-invocation/) include 55 seconds for actions and 1,200 invocations per user per installation per minute. Do not depend on platform limits as a per-chat budget. One tool call uses one or zero Jira reads, a five-second application timeout and bounded output. Repeated calls consume [Forge compute and logs](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) and may draw on site Rovo allowances. Check tenant entitlement and billing before trials. No new paid provider. [KVS](https://developer.atlassian.com/platform/forge/storage-reference/kvs/) would require storage:app and additional integration. Forge logs provide operational evidence with retention limits. No durable audit ledger.
+- [App compatibility](https://developer.atlassian.com/platform/forge/app-compatibility/) requires explicit multi-app compatibility for connected product access and restricts Marketplace listings of that model to paid apps. Owner retained Jira-only. Future review would need Jira required, Confluence optional, verified same-site connection, approved read:page:confluence and [page GET by ID](https://developer.atlassian.com/cloud/confluence/rest/v2/api-group-page/) as the caller. Check installation binding, page and space permissions on every read. Allowlist page IDs and reviewed versions, extract bounded approved clauses only and reject unexpected text or embedded instructions. None enabled.
+
+### Meridian policy preparation (optional owner work only)
+
+In a restricted Confluence test space separate from the Aftershock Knowledge Base, choose Create → Page, title it Meridian simulation policies, mark it fictional and publish to test readers only. Create these six child pages using each title and sentence below. Restrict one child to the owner for future denial tests. Record IDs and versions privately. Do not connect pages or paste contents into the agent.
+
+1. Third-party cybersecurity risk — Verify provider and site scope before asserting compromise.
+2. Incident response — Escalate potential exposure to the incident lead for investigation.
+3. Business continuity — Demonstrate independent infrastructure before a standby switch.
+4. Financial authorization — Require separate human approval for expenditure.
+5. Information classification — Keep restricted incident evidence within approved audiences.
+6. Recovery verification — Require service health checks and independent sign-off before closure.
+
+## M5.1 · Independent review follow-up
+
+Review identified insufficient financial detail and incident provenance, shared production expectations, ambiguous security metrics and unbounded UI waits. See design.md and test-plan.md for corrections. The installed @forge/api 8.6.1 out/index.d.ts lines 5–32 accepts AbortSignal but exposes buffered text, JSON and arrayBuffer methods without a supported streaming reader. [Jira requests](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/) return a response. No verified transport cancellation guarantee. [Rovo open](https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/rovo/) returns Promise<void>. No supported answer interception or cancellation established here. No live model or policy version available.
+
+The independent supply-chain concern remains open. Repeated npm audits including dev and omitting dev each exited 1 with eight high entries and zero critical. No verified compatible upstream resolution for this locked tree. Do not force or override pinned transitive dependencies.

@@ -56,8 +56,6 @@ The application combines native Rovo intelligence with deterministic dependency 
 
 The demonstration showcases the working Forge application inside Jira, including dependency investigation, financial scenario comparison, Rovo intelligence, trust reassessment and evidence-based recovery.
 
-**Duration:** Under five minutes.
-
 ---
 
 ## Core Capabilities

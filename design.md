@@ -1,7 +1,7 @@
 # Aftershock architecture and implementation decisions
 
 ## Status and preserved baseline
-M1 implements a Custom UI foundation and starter connectivity, not investigation calculations, storage, product API access or AI. Existing app ID `ari:cloud:ecosystem::app/936b276a-1dad-4f63-b879-112be261ebc1`, runtime `nodejs26.x`, `arm64`, 256 MB, module keys `jira-global-page` / `jira-issue-panel`, functions `resolver` / `resolver-2`, and root re-export handler architecture remain unchanged. No permissions are added.
+M1 implements a Custom UI foundation and starter connectivity, not investigation calculations, storage, product API access or AI. Existing app ID, runtime `nodejs26.x`, `arm64`, 256 MB, module keys `jira-global-page` / `jira-issue-panel`, functions `resolver` / `resolver-2`, and root re-export handler architecture remain unchanged. No permissions are added.
 
 ### ADR-001: Scoped Custom UI migration
 Use React 18.3.1 + matching React DOM, Vite, one root npm package/lockfile. `static/global-page/index.html` → `src/main.jsx` → ErrorBoundary → App. `vite.config.mjs` emits `static/global-page/dist` with `base: './'`; manifest resource `aftershock-global-page` points there. Remove `render: native` only from global page; change its visible title to Aftershock. Jira issue panel stays native UI Kit. No UI frameworks, graph/globe libraries, remote fonts, inline scripts, unsafe CSP exceptions or external assets.

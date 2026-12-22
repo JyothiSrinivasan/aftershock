@@ -1,87 +1,91 @@
-# Aftershock
+# AFTER SHOCK
+**Financial cyber resilience** · Jira Cloud and native Rovo · Codegeist 2026
 
-**AI-powered third-party cyber risk intelligence and operational resilience for global finance.**
+[Watch the narrated demo on YouTube (4 min 50 sec)](https://youtu.be/zYGawUCMp90) · [Judge setup](docs/JUDGES.md) · [Verification record](docs/VERIFICATION.md)
 
-## M5.1 | Evidence integrity · local verification only
+Two payment providers look independent. What happens when they both depend on one London cloud site?
 
-The investigator now receives a checked Jira key, synthetic model assumptions, cost components and remaining paths. The selected entity and scenario are optional hints. If chat stalls, continue with the workspace or retry after eight seconds. Native answers and live authorization remain unverified. Confluence remains disabled. External release HOLD.
+AFTER SHOCK helps incident leads, payments teams and operational resilience specialists investigate that question in Jira. Explore a fictional bank’s dependencies, compare four responses and check whether a previously approved USD 2.5 million settlement still has a valid basis. No payments, remediation commands or infrastructure changes are executed.
 
-Run the full verification command below to regenerate the ignored report. Check provenance.stable, both snapshot hashes and the test exit code. The evaluation covers selected boundary cases only. See [M5.1 verification](test-plan.md#m51-verification).
+> **External release on hold.** Forge recorded a successful production deployment of **major version 2 on 22 December 2026 at 17:42 UTC**. Security and privacy issues remain open. Judge access and a clean-site installation have not been verified.
 
-## M5 | Secure Rovo Intelligence · local candidate · external release HOLD
+## Global Cyber Constellation
 
-The hosted baseline remains M4 development 3.1.0. After separate deployment approval, open a mapped Jira Incident, analyze business impact, open the full investigation and choose **Ask Rovo** in a Decision Lens. It sends the issue key and a fixed lens question to native Rovo. Check explanations against the dependency paths and Parallel Realities. The Trust lens explains evidence limits. A standalone simulation has no Rovo button. No recovery actions or Confluence reads are available.
+Follow Settlement Hub through SwiftBridge, then trace the standby route through DataSphere. Both lead to NovaCloud London. Select Merchant Gateway to see how an indirect dependency extends the exposure.
 
-Run `npm.cmd run verify` and `forge.cmd lint` from this directory. The ignored security-audit-artifacts/m5.json contains local outcomes only. See [hosted protocol](test-plan.md#m5-hosted-protocol), [platform constraints](research.md#m5-platform-review) and [security gates](threat-model.md#m5-action-boundary). No live M5 acceptance yet.
+![Global Cyber Constellation showing the primary and standby routes to NovaCloud London](docs/screens/constellation-1440-dark.png)
 
-## M4 | Financial intelligence and Parallel Realities (hosted functional acceptance complete)
+*Actual local Chrome capture with synthetic data.* [Light desktop](docs/screens/constellation-1440-light.png) · [Mobile light](docs/screens/constellation-400-light.png) · [Mobile dark](docs/screens/constellation-400-dark.png)
 
-On 20 December 2026 the owner reported 16/16 functional checks passed on Forge development 3.1.0. See [hosted evidence](test-plan.md#m4-hosted-functional-acceptance) and the [private checkpoint plan](tasks.md#m4-private-checkpoint-plan). Restricted-user, tenant isolation and accessibility validation remain open.
+## Follow the incident
 
-Run npm.cmd run dev, open the printed local URL, choose Simulate NovaCloud incident and Finance. Choose a response, inspect How the estimate works and Compare dependency paths. Select Trace Merchant Gateway below the comparison, switch lenses and return. Reset clears the scenario. All amounts are fictional USD. No real action or financial transaction occurs.
+On an authorized Jira test installation, create a top-level **Incident** with the single label `aftershock-demo-novacloud-london`. Open **Apps → AFTER SHOCK Incident Intelligence → Analyze business impact**. Expect three potentially exposed applications and three services. Choose **Open full investigation**.
 
-Start with estimate in static/global-page/src/domain/finance.js for cents and rounding. Read simulate in domain/realities.js for graph changes, src/incident.js for the authorized server handoff, and Finance.jsx for the interactive view. Keep GitHub private. External release remains on HOLD.
+The following three screenshots are frames from the [recorded demonstration](https://youtu.be/zYGawUCMp90).
 
-## Milestone 3 | Jira-first incident intelligence (development 3.0.0, administrator acceptance recorded)
+### Finance
 
-Open Aftershock Incident Intelligence on a non-subtask Jira issue of type **Incident**. On a designated demonstration issue, use exactly one mapping label **aftershock-demo-novacloud-london**. Other ordinary labels are allowed. Select **Analyze business impact** and then **Open full investigation**. A label selects a fictional scenario. It cannot confirm an outage, compromise, financial loss or recovery.
+Selective isolation costs an estimated USD 72,500 in the exercise, compared with USD 220,000 for full isolation. Investment decision support remains linked through Portfolio Insight. The model excludes USD 8 million in potentially delayed transactions from the selective estimate.
 
-The read-only service uses the current user's Jira permissions. The linked page rechecks access. The global page root is a separate synthetic sandbox. Run npm.cmd run dev for the standalone synthetic preview. No local Jira credentials are required. The owner confirmed the administrator journey on 19 December 2026. Restricted-user testing remains pending. See test-plan.md and threat-model.md. External release remains on HOLD. Earlier milestone sections are historical.
+![Finance compares four synthetic responses and breaks down selective isolation costs](docs/screens/finance.png)
 
-## Milestone 2 accepted locally | Jira-hosted acceptance pending
-M1 commit `09bfab3c017365b192ad8a8ee2005f1604dfdff0` remains the deployed v2.1.0 baseline. Owner-authorized M2 locally adds a versioned **public synthetic** Meridian model: 57 nodes (1 organization, 5 divisions, 7 vendors, 12 applications, 12 services, 14 capabilities, 6 infrastructure endpoints) and 117 edges (56 active operational, 12 standby, 49 ownership).
+In Jira, Ask Rovo opens AFTER SHOCK Investigator with the incident and selection. Its only app action reads evidence as the current user. The interface remains usable without chat.
 
-Use the entity selector or keyboard-operable relationship rows to inspect relationships/metadata. **Simulate NovaCloud incident** targets only NC-LDN-1. BFS derives potential exposure for Settlement Hub, Portfolio Insight and Merchant Gateway, plus their three services. Trace an application path; select Settlement Hub and compare primary/backup infrastructure to discover SwiftBridge and DataSphere both rely on NC-LDN-1. Claims Workbench offers a comparison with no shared infrastructure in this model—not a verified independent recovery option. Reset clears scenario, selection and highlights while preserving the lens.
+### Trust
 
-Calculations run on a frozen bundled fixture, without product APIs, real financial data or persistence. **No new data/action endpoint is registered**: trusted server identity/installation/role authorization is not yet established for protected data, so future operations remain deny-all/unavailable. Tests of that denial do not prove implemented tenant isolation. See design.md ADR-004 and threat-model.md. Financial amounts, Rovo, MCP, Teamwork Graph and recovery orchestration remain out of scope.
+The original settlement approval stays in the history. The new incident affects both routes, so the exercise requires reassessment by a project administrator other than the issue creator.
 
-M2 uses no new dependencies, permissions, egress or manifest changes. Local CSS addresses shrinking/wrapping to mitigate M1's 400×785 overflow, verified in standalone Chrome with Jira iframe retesting still pending. Current work is not deployed; M1 owner observations do not verify M2. External release remains HOLD for the documented advisory/legacy peers and unresolved acceptance/security gates.
+![Trust compares the original settlement context with the current exposure and requires review](docs/screens/trust.png)
 
-## Milestone 1 scope (historical deployed baseline)
-This existing Forge app now has a React Custom UI Jira global-page foundation, Financial Cartography design tokens, a shared perspective selector, honest empty/planned states and validated `getText` resolver connectivity with timeout/retry/error handling. The Jira issue panel remains UI Kit. No incident engine, financial calculations, Rovo agent, evidence store, recovery authorization, Teamwork Graph or MCP product integration is implemented yet.
+### Recovery
 
-All Meridian organizations, providers, incidents and financial estimates in the specifications are **fictional/synthetic**. The shell loads no incident or financial data. AI reasons; deterministic policies enforce; humans authorize.
+The demo shows one completed Jira subtask and recovery still blocked. The app reads visible progress, but it has no live source for containment, reconciliation or failover evidence. Even full isolation cannot establish recovery.
 
-## Local prerequisites and commands (Windows PowerShell)
-Use Node **24.24.0 or a later Node 24 patch** and npm 11. The preserved Forge backend runtime is separately `nodejs26.x` / arm64 / 256 MB. One root package and lockfile; no nested npm installation.
+![Recovery remains blocked with missing containment evidence and a failed backup check](docs/screens/recovery.png)
+
+## How it works
+
+The native Forge UI Kit issue panel opens a React 18 Custom UI global page. The incident label selects a fictional scenario. Deterministic dependency traversal reveals that SwiftBridge and DataSphere both rely on NC-LDN-1. The four financial estimates use synthetic inputs. Rovo explains evidence and cannot change the model or authorize a decision.
+
+Jira reads use the current user's permissions. Separate server-side resolvers check human decision requests and store review records in installation-scoped Forge KVS. Jira identities and visible work items can be real even in a fictional exercise. Use a dedicated test site with fictional issues. Recovery reads visible Jira progress and never performs remediation.
+
+## Local development
+
+Use Node 24.24.x and npm 11 from the root. The lockfile has legacy React peer conflicts. Review [security limitations](SECURITY.md) before installing.
 
 ```powershell
-node --version
-npm.cmd --version
-npm.cmd ci --ignore-scripts --no-fund --no-audit
+npm.cmd ci --legacy-peer-deps
 npm.cmd run verify
-npm.cmd ls --depth=0
-npm.cmd audit
-pwd
-$env:ATL_FORGE_ATTRIBUTION_SKILL_NAME='forge-app-builder'
-forge.cmd lint
+npm.cmd run dev
 ```
 
-`verify` runs JavaScript/React-hook lint, unit/component/contract tests, production build and artifact/manifest invariants. `npm.cmd run dev` optionally serves a local UI; outside Jira the real Forge bridge may fail, and the error state must remain truthful. Do not replace it with fabricated successful responses. No deployment occurs during any npm script. `--ignore-scripts` avoids dependency lifecycle scripts; Vite's installed native toolchain is verified by the production build.
+Open the printed localhost address in a top-level browser tab. Click **Simulate NovaCloud incident**. This preview uses public synthetic data and has no Forge identity, storage, chat or approval powers. A production build requires a Jira host. For authenticated lint run `pwd` and `forge.cmd lint` at the root.
 
-## Layout
-- `manifest.yml`: existing Forge identity/modules; new `aftershock-global-page` resource points at built assets.
-- `static/global-page/`: index, Vite config and React/CSS source; generated `dist/` ignored by Git.
-- `src/`: preserved handler re-exports/resolvers and UI Kit issue panel plus global-page rollback source.
-- `tests/`: bridge, component and resolver tests; `scripts/verify-artifacts.mjs`: build/identity invariants.
-- `requirements.md`: product boundary, acceptance criteria and 12-application synthetic ecosystem.
-- `design.md`: decisions, algorithms, money model, shared state and integration/policy architecture.
-- `threat-model.md`: STRIDE/AI threats, implemented controls vs future security gates.
-- `research.md`: source/evidence register and proposed comparative evaluation.
-- `test-plan.md`: reproducible checks and deployment-gated acceptance.
-- `tasks.md`: milestone status, checkpoints and future work.
+## Evidence and release status
 
-## Identity and rollback
-App ID remains `ari:cloud:ecosystem::app/936b276a-1dad-4f63-b879-112be261ebc1`. Global-page key `jira-global-page`; resolver key `resolver`; issue-panel key `jira-issue-panel`, resolver `resolver-2`. No permissions/egress added. Global-page visible title is now **Aftershock**.
+The [M8 verification record](docs/VERIFICATION.md) covers the local build and tests. The owner reported development version 4.2.0. These results do not establish that the production deployment matches the tested source or passed hosted acceptance.
 
-Retained `main-ui-kit/entry` maps to the old global-page JSX. To roll back rendering, point the global page there and restore `render: native`; retain `main-ui-kit/entry-2` for the issue panel. Run Forge lint after manifest edits. Deployment requires separate authorization.
+| Recorded M8 check | Result |
+|---|---|
+| Local workflow | 302/302 tests in 18 files passed, including 67 focused tests. ESLint, Vite build and artifact checks passed. |
+| Rovo boundaries | 29 mocked action cases and 14 deterministic checks passed. Six live evaluation groups remain untested. |
+| Full and production-only npm audits | Both reported eight high entries and zero critical. Four installed ProseMirror View copies are below 1.42.3. |
 
-## Verification boundaries and release handoff
-Local tests mock Forge invocation; they do not prove Jira iframe behavior, deployed connectivity, CSP compatibility, accessibility conformance or runtime readiness. The dependency audit currently reports eight high-severity dependency findings rooted in the pinned transitive ProseMirror paste-handling advisory GHSA-c8x8-7fp4-3x9w; treat this as an unresolved release risk. Do not force-downgrade Forge packages or silently override their pinned internals. Retained Atlaskit packages also declare legacy React peer ranges; root dependencies install/build/test successfully. Owner-reported UI Kit functional regression passed on ASH-1; this does not resolve peer-contract conflicts or waive future regression testing. See the focused dependency checkpoint in threat-model.md for the exact eight-package inventory, four leaf copies, advisory/patch evidence, generated-module reachability assessment, peer warnings and HOLD release disposition. See test-plan.md and tasks.md for actual recorded local outcomes and unresolved dependencies. Do not treat successful compilation as production approval.
+[GHSA-c8x8-7fp4-3x9w](https://github.com/advisories/GHSA-c8x8-7fp4-3x9w) concerns HTML paste. The app supplies no rich-text paste editor. Inspection found no ProseMirror module among 171 production Custom UI modules. Hosted UI Kit reachability remains unresolved. No vendor clearance or waiver is recorded. See [dependency evidence](docs/ATLASSIAN-SUPPORT.md) and [security gates](SECURITY.md).
 
-The owner separately authorized isolated development deployment: **v2.1.0** deployed successfully to development on 2026-12-19; the existing Jira installation on `one-atlas-w7v7l.atlassian.net` reported Up-to-date. The owner confirmed Jira rendering, branded Custom UI, resolver connection success, Recovery lens explanation and truthful no-live-data foundation messaging. These are owner runtime observations, separate from mocked automated tests. Additional owner evidence (19 December 2026, ASH-1) confirms 5/5 UI Kit functional criteria passed, greetings survived Ctrl+R, selected iframe contexts showed no application-specific console errors/CSP violations, and iframe/bridge/JS/CSS requests returned HTTP 200. ASH-1 is owner-reported Done; this is not overall manual/security sign-off. Roadmaps-upsell-related user-property HTTP 404 ownership is unverified, with no observed Aftershock asset failure. **Horizontal overflow was observed at 400 × 785**. Complete accessibility/responsive verification, fix/retest unnecessary overflow during approved UI development, and perform controlled connection failure/recovery testing. See tasks.md and test-plan.md.
+Hosted restricted-user denial, independent reviewers, concurrent decisions, revocation, cross-installation isolation and storage lifecycle still need verification. Rovo answers can be wrong. The app cannot retrieve Confluence policies or certify regulatory compliance.
 
-No further deployment, app installation/upgrade, Git commit/push, permission/egress change, credential access, repository-visibility change or real financial action is authorized by this checkpoint. External release remains HOLD; development testing is not a security exception. Exact deployment commands are in test-plan.md and require separate authorization.
+**Personal data.** Settlement records in Forge KVS include the issue creator’s and reviewer’s Atlassian account IDs, issue reference, modeled context, decision and timestamp. The app has no automatic record expiry, account-level erasure or correction workflow, or periodic personal data reporting. Uninstalling does not immediately erase records. Keep sensitive information out of Jira exercises and Rovo chat.
 
-## Competition assumptions
-Owner-provided target: Codegeist 2026, Specialized Industries, Rovo integration primary bonus; target December 22, 2026 before 22:00 IST, ahead of the stated December 23 01:30 IST deadline. Latest owner-confirmed submission date is **December 23, 2026, IST**; retain December 22 as the internal buffer target. The precise official cutoff time, rules, eligibility and bonus criteria remain unverified. No competition, compliance or Marketplace eligibility is claimed.
+Read the [privacy review](docs/PRIVACY.md), [draft Privacy Policy](PRIVACY-POLICY.md) and [draft Terms of Service](TERMS-OF-SERVICE.md). Operator details, a monitored contact and storage countries remain unconfirmed.
+
+## Documentation
+
+| Audience | Start here |
+|---|---|
+| Judges | [Setup and expected outcomes](docs/JUDGES.md) · [Industry problem and differentiation](docs/INDUSTRY.md) |
+| Engineers | [Architecture and USD methodology](docs/ENGINEERING.md) · [Verification](docs/VERIFICATION.md) · [Detailed design](design.md) |
+| Security reviewers | [Responsible reporting](SECURITY.md) · [Threat model](threat-model.md) · [Attribution](docs/ATTRIBUTION.md) |
+| Release owner | [Requirements matrix](docs/MATRIX.md) · [Distribution and listing](docs/RELEASE.md) · [Devpost copy](docs/SUBMISSION.md) · [Storyboard](docs/VIDEO.md) |
+
+Earlier requirements and acceptance records remain in [requirements](requirements.md), [tasks](tasks.md), [test plan](test-plan.md) and [research](research.md). Their milestone-specific deployment and test counts are historical.

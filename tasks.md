@@ -51,7 +51,7 @@ Final checkpoint functional rerun: `npm.cmd run verify` **exit 0**, including li
 Release recommendation: HOLD production/Marketplace/submission approval pending supported upstream fixes or accountable, explicit time-bounded risk acceptance. No exception granted; no claim of universal non-exploitability. Deployed native rendering, CSP and exploitability remain unverified. Full assessment and authoritative sources: threat-model.md, focused dependency checkpoint section.
 
 ## Milestone 1 development deployment and runtime checkpoint — 2026-12-19
-**CLI evidence:** existing app `936b276a-1dad-4f63-b879-112be261ebc1` deployed successfully as **2.1.0** to **development** using `forge.cmd deploy --non-interactive --environment development`, exit 0. Earlier `--e` attempt failed with `unknown option '--e'` and created no version. Read-only installation lookup for `one-atlas-w7v7l.atlassian.net` / Jira reported `Up-to-date`, major `2 (Latest)`. No installation/upgrade was performed. Runs on Atlassian eligibility message is not security/release approval.
+**CLI evidence:** existing app deployed successfully as **2.1.0** to **development** using `forge.cmd deploy --non-interactive --environment development`, exit 0. Earlier `--e` attempt failed with `unknown option '--e'` and created no version. Read-only installation lookup for `the private development site` / Jira reported `Up-to-date`, major `2 (Latest)`. No installation/upgrade was performed. Runs on Atlassian eligibility message is not security/release approval.
 
 **Owner-confirmed runtime observations** (reported by owner; not agent browser inspection or automated test evidence):
 - [x] Aftershock v2.1.0 renders inside Jira; branded React Custom UI loads correctly.
